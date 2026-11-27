@@ -1,0 +1,99 @@
+INDUSTRY RETURNS AND FINANCIAL FACTOR MODELS
+20-MINUTE PRESENTATION
+
+These are timed rehearsal notes, not a claim that a recording exists. Explain the figures at the indicated pace. Rehearse and adjust pauses to reach the required duration. Add actual group names and actual human-review activities. Full references: docs/index.html.
+
+SLIDE 1: Industry returns beyond the market factor
+TIME: 00:00–00:30 (30 seconds)
+
+Introduce the research question: how much do extra financial factors explain, and do their advantages persist in later months? Our project studies ten US industry portfolios over 26 complete calendar years. The central result is nuanced. Additional factors improve average explanatory fit, but the increment from three to five factors is modest in later observations. A model using last month’s factors also fails to beat a historical-mean forecast. State the group members’ actual names here before recording. Preview the sequence: data and definitions, evaluation design, findings, then AI use and limitations.
+
+
+SLIDE 2: The research question
+TIME: 00:30–01:30 (60 seconds)
+
+Explain why a single market factor is an attractive starting point: industry portfolios tend to move with the broad market. But technology, energy, and utilities may also differ in their exposure to the kinds of stocks represented by size, value, profitability, and investment factors. The question is not simply whether adding regressors increases ordinary R-squared, because a nested model cannot fit worse in sample. Instead, we ask whether richer models add a meaningful amount of explanation, whether their error reductions survive in later months, and whether one full-period slope is a sensible summary. Emphasize that the contribution is a carefully checked comparison in this fixed dataset, not a claim to discover a new financial law. Use utilities and technology as a concrete contrast before moving to the dataset.
+
+
+SLIDE 3: The dataset
+TIME: 01:30–02:30 (60 seconds)
+
+Describe the unit of observation as an industry portfolio in one calendar month. We estimate separate time-series regressions, rather than treating 3,120 industry-month rows as independent observations in a single pooled regression. We include all ten portfolios to avoid choosing industries after seeing the results. The data contain nondurables, durables, manufacturing, energy, high technology, telecommunications, shops, health, utilities, and a broad other category. These are portfolios with changing constituents, not ten individual stocks. The full source file extends beyond our analysis period. We fix the analysis at complete years from 2000 to 2025. All three ZIP files identify the September 2026 database, and the project archives their bytes and hashes. Therefore our historical evaluation uses revised data, not a point-in-time database.
+
+
+SLIDE 4: Cleaning and factor definitions
+TIME: 02:30–04:00 (90 seconds)
+
+Walk through a numerical unit example: an industry return of 2 and a risk-free return of 0.2 imply an excess return of 1.8 percentage points. We keep that unit throughout, so an RMSE of 3 means three percentage points per month. The industry file contains several panels, and accidentally reading the equal-weighted or annual panel would change the project. Our parser selects the first monthly value-weighted panel. It replaces the documented minus 99.99 and minus 999 missing codes, checks uniqueness, and aligns a fixed calendar. There are no missing values in the selected sample, so no imputation is needed. Explain the subtle factor-file issue: SMB has different definitions across FF3 and FF5, and the downloaded market series also differs slightly. We retain published factors for the main comparison and create FF3_common from the first three FF5 columns to isolate the two added factors.
+
+
+SLIDE 5: Three interpretable regression models
+TIME: 04:00–05:30 (90 seconds)
+
+Define each factor without treating it as a firm-level accounting variable. Market is the market excess return. SMB compares small and big stock portfolios. HML compares value and growth portfolios. RMW compares robust and weak profitability portfolios. CMA compares conservative and aggressive investment portfolios. These are realized portfolio-return spreads. Each industry receives its own intercept and slopes. A slope of 1.2 on market means a one-point increase in market excess return is associated with a 1.2-point increase in industry excess return, holding included factors fixed. Alpha is the fitted intercept, not automatically manager skill or free profit. Explain why ordinary least squares is well matched to our goal: the coefficients directly describe the named exposures. We did not add a neural network simply to increase technical complexity. The sample is small enough that interpretability and disciplined evaluation matter more than a large model search.
+
+
+SLIDE 6: Validation follows time
+TIME: 05:30–07:15 (105 seconds)
+
+Spend time on this distinction because it is the most important interpretation safeguard in the project. For January 2015, train on outcomes through December 2014. For February, add the January outcome and refit. Repeat until December 2025. We do not randomly shuffle financial time series. In the main conditional evaluation, the coefficients come from the past but the factor realizations come from the target month. That is a useful test of whether past exposures explain subsequent observations, but it is not an implementable forecast made before the month begins. For the separate forecast exercise, we estimate a different regression that links each response to the previous month’s factors. We compare it with a historical mean computed only from prior outcomes. Even that forecasting exercise assumes prior-month factors are available immediately and uses the current data vintage. Ask listeners to keep these information sets separate when looking at the next figures.
+
+
+SLIDE 7: Uncertainty and model checking
+TIME: 07:15–08:30 (75 seconds)
+
+Financial residuals need not have constant variance or be independent over time. We use HAC uncertainty estimates with six lags and check three and twelve lags for alpha sensitivity. This changes estimated standard errors, not fitted coefficients. For later-period performance differences, compute the squared error of the comparison model minus the squared error of FF5 for the same month. Resampling these differences together preserves the paired comparison. Our circular block bootstrap uses twelve-month blocks and two thousand replications. The resulting intervals are pointwise, not simultaneous statements across ten industries. For alpha and joint factor tests we apply Benjamini–Hochberg adjustments within each ten-industry family. Finally, sixty-month rolling fits describe exposures over time, and an interaction regression tests a January 2013 split. The breakpoint is a chosen midpoint, not a discovered date of economic change.
+
+
+SLIDE 8: Extra factors improve average fitted explanation
+TIME: 08:30–09:45 (75 seconds)
+
+Explain how to read the chart: each cluster represents one industry, and each bar is a separate model fit on the entire 2000–2025 sample. The plotted statistic is adjusted R-squared, which penalizes additional regressors. Averaging industries equally gives about 0.585 for CAPM, 0.642 for FF3, and 0.665 for FF5. This says the extra factors add average explanatory information, but the height and improvement differ across industries. Do not equate the increase with a forecast gain. The nested HAC test finds profitability and investment jointly associated with returns in eight industries after adjustment. Energy and telecommunications do not reject that joint null. This provides a reason to investigate the richer model, but the later-period results decide whether the additional explanation travels well across time.
+
+
+SLIDE 9: Industry exposures differ
+TIME: 09:45–11:00 (75 seconds)
+
+Read the heatmap by row. Every row is a separate five-factor regression, and columns contain slopes on each named factor. Consumer durables has the strongest market exposure among these examples, while utilities has a much smaller market slope. A negative value coefficient for technology is consistent with co-movement toward the growth side of the value spread in this sample. Energy has a positive value coefficient. Avoid narrating every cell. Instead, explain that factor models characterize an industry in several dimensions, and that a market beta alone can hide meaningful covariance patterns. The colors represent estimates, not statistical significance. The full coefficient table contains uncertainty intervals. These associations do not identify what would happen if a company changed its profitability or investment policy. Portfolio construction and overlapping stocks also contribute to observed co-movement.
+
+
+SLIDE 10: Later-period gains are modest and uneven
+TIME: 11:00–12:45 (105 seconds)
+
+Return to the evaluation design before discussing the bars: these are later observations with coefficients trained on prior months, but contemporaneous realized factors are available to the estimator. The mean of industry RMSEs decreases from 3.654 for CAPM to 3.460 for FF3 and 3.406 for FF5. The last step is only about a one-and-a-half percent reduction in the mean RMSE. It is not the RMSE of a pooled regression. FF5 beats FF3 in eight industries by point estimate, but some gains are almost zero. Nondurables improves by 6.94 percent. Energy worsens by 1.83 percent. The paired bootstrap interval for nondurables is clearly positive. Shops barely clears zero with an unadjusted interval, and the other eight include zero. Since those intervals are pointwise across multiple comparisons, we should not present two successes as strong universal evidence. The controlled FF3_common comparison tells a similar story.
+
+
+SLIDE 11: Full-period exposures hide changes
+TIME: 12:45–14:00 (75 seconds)
+
+The rolling plots show market slopes from a five-factor model estimated on the preceding sixty months including the displayed endpoint. The shaded regions are pointwise HAC intervals. Adjacent estimates share fifty-nine observations, so a smooth curve is not a sequence of independent confirmations. The separate interaction test allows the intercept and all slopes to differ before and after January 2013. It rejects the joint stability restriction in eight industries after adjustment, while nondurables and utilities do not reject. Be precise: this does not mean all eight market betas changed, because the test can reject due to another coefficient or the intercept. It also does not locate an economic break. The practical lesson is that a coefficient fitted across twenty-six years may average over substantially different relationships.
+
+
+SLIDE 12: Alpha evidence weakens after adjustment
+TIME: 14:00–15:15 (75 seconds)
+
+The intercept plot is tempting to overinterpret. Technology has a positive alpha and telecommunications has a negative alpha with ordinary pointwise intervals that exclude zero. But we have examined ten industries. For technology, the unadjusted p-value is 0.0076, while the Benjamini–Hochberg adjusted value is 0.076. Telecommunications has an adjusted value of 0.206. Neither passes the five-percent threshold, and no other FF5 alpha does either. Explain the distinction between lack of evidence and proof of zero: we cannot conclude that every population alpha is exactly zero. We also have not performed a joint GRS asset-pricing test. These results therefore discourage a strong claim of abnormal returns from these individual intercepts, while leaving open questions about model specification, statistical power, and changing exposures.
+
+
+SLIDE 13: Lagged factors fail to beat the mean
+TIME: 15:15–16:30 (75 seconds)
+
+This chart is the separate forecast experiment. The regression coefficients are estimated from earlier outcomes, and its inputs are the previous month’s factors. The baseline is the expanding historical mean. The lagged-factor specification has larger RMSE in every industry and therefore negative forecast R-squared relative to that baseline. This sharp contrast with the contemporaneous regressions clarifies what the explanatory models were using: information realized during the return month. Do not conclude that all financial forecasting is impossible. We tested one simple lagged specification with a revised dataset and an immediate-availability assumption. The result is narrower and still useful: a good contemporaneous factor fit is not sufficient evidence for a forecasting claim. A more ambitious forecast would need an explicit information set, publication lags, and separate validation of model choices.
+
+
+SLIDE 14: Stress tests qualify the conclusion
+TIME: 16:30–17:45 (75 seconds)
+
+The pooled RMSE comparison adds context. In 2015–2019, FF3 falls from 2.631 to 2.546 under FF5. In 2020–2025, the difference is only 4.840 to 4.833. That means a modest average improvement can conceal substantial variation between periods. Removing March and April 2020 from scoring still leaves a small FF5 advantage, although those months remain in later training windows. An influence sensitivity analysis drops observations with Cook’s distance above four over the full sample size. Technology’s alpha then falls from 0.312 to 0.193 and becomes nominally nonsignificant. This is a sensitivity analysis, not a reason to discard genuine extreme returns or select whichever sample yields an attractive p-value. Diagnostics also flag residual serial dependence in durables and technology. HAC supports inference under some dependence, but cannot fix an unstable conditional mean.
+
+
+SLIDE 15: How AI contributed
+TIME: 17:45–18:45 (60 seconds)
+
+Be candid about the division of work. Codex assisted with design, code, source retrieval, interpretation drafts, and presentation materials. The numbers came from executed code on public data, not generated observations. A concrete example of productive verification was an assertion that expected market factors in the two files to agree. The assertion failed, prompting inspection and an explicit controlled comparison. Automated tests separately reconstruct OLS coefficients with NumPy, check the first evaluation-month calculation and lag alignment, recalculate reported RMSEs, verify excess-return arithmetic, and confirm data hashes. These are useful implementation checks, not an independent scientific review of every inference. Before recording, describe the additional checks the group actually performed, and do not claim human review that has not happened.
+
+
+SLIDE 16: What we learned
+TIME: 18:45–20:00 (75 seconds)
+
+Close by answering the research question directly. In this fixed sample, additional financial factors describe important differences among industry portfolios and improve average fit. However, the incremental step from FF3 to FF5 has limited practical payoff in later observations, weak uncertainty evidence in most industries, and a smaller pooled improvement after 2020. The evidence on exposures also limits any interpretation that assumes a constant relationship for the entire period. These are associations in jointly realized returns. We have no intervention, instrument, or natural experiment, so the analysis does not establish causal effects. Future work could compare rolling and expanding estimation with a separate validation period, add momentum under a specified comparison, or repeat the analysis with other weights and data vintages. None of those extensions has been run here. End by pointing to the blog, archived data, scripts, and full result tables so classmates can inspect the evidence. Leave a short pause for the main distinction between explaining and forecasting to register.

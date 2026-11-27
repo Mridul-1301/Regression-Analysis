@@ -1,0 +1,72 @@
+{
+  "sample_start": "2000-01",
+  "sample_end": "2025-12",
+  "months": 312,
+  "industries": [
+    "NoDur",
+    "Durbl",
+    "Manuf",
+    "Enrgy",
+    "HiTec",
+    "Telcm",
+    "Shops",
+    "Hlth",
+    "Utils",
+    "Other"
+  ],
+  "evaluation_months": 132,
+  "seed": 2026,
+  "bootstrap_replications": 2000,
+  "block_length": 12,
+  "missing_values_in_sample": 0,
+  "max_factor_file_difference_pp": {
+    "Mkt-RF": 0.05999999999999961,
+    "SMB": 3.5100000000000002,
+    "HML": 0.0
+  },
+  "sources": [
+    {
+      "file": "industries.zip",
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_CSV.zip",
+      "retrieved_date": "2026-11-27",
+      "sha256": "cee051709825e60cc38f2aff01c2dec52265aa7ea4a1fefa023a2c8114a5166e",
+      "header": "This file was created using the 202609 CRSP database."
+    },
+    {
+      "file": "ff3.zip",
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "retrieved_date": "2026-11-27",
+      "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+      "header": "This file was created using the 202609 CRSP database."
+    },
+    {
+      "file": "ff5.zip",
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "retrieved_date": "2026-11-27",
+      "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+      "header": "This file was created using the 202609 CRSP database."
+    }
+  ],
+  "versions": {
+    "python": "3.13.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2"
+  },
+  "mean_adjusted_r2": {
+    "CAPM": 0.5850837753153113,
+    "FF3": 0.6417604729048859,
+    "FF3_common": 0.6399472881375542,
+    "FF5": 0.6646654007316688
+  },
+  "mean_industry_rmse": {
+    "CAPM": 3.6540294429015887,
+    "FF3": 3.459897279219331,
+    "FF3_common": 3.468703323182056,
+    "FF5": 3.406444155380991,
+    "Lagged_FF5": 5.90941039579848,
+    "mean": 5.742004695059814
+  }
+}

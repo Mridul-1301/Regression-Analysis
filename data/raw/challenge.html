@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project topics and evaluation criteria for the Fall 2026 Regression Analysis course.">
+  <title>Regression Analysis — Data Challenges</title>
+  <style>
+    :root {
+      --ink: #233035;
+      --muted: #626f72;
+      --paper: #f5f4ef;
+      --line: #d8ddd5;
+      --accent: #a92337;
+      --tint: #f6e9ec;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    a:hover { color: var(--accent); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #376e9f;
+      outline-offset: 4px;
+    }
+    [hidden] { display: none !important; }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 10;
+      background: #fff;
+      padding: 10px;
+    }
+    .skip:focus { top: 8px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px max(5vw, 20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: .07em;
+    }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 400;
+    }
+    header nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .hero {
+      max-width: 1230px;
+      margin: 0 auto;
+      padding: 60px 28px 34px;
+    }
+    .eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 20px 0;
+      font: clamp(36px, 5vw, 62px)/1.13 var(--serif);
+      letter-spacing: -.025em;
+    }
+    h2 {
+      margin: 16px 0;
+      font: 30px/1.35 var(--serif);
+    }
+    h3 {
+      margin: 0;
+      font: 23px/1.35 var(--serif);
+    }
+    .lead {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 34px 0;
+    }
+    .metrics span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .metrics b {
+      display: block;
+      color: var(--ink);
+      font: 30px var(--serif);
+    }
+    .notice {
+      max-width: 930px;
+      margin: 0;
+      padding-left: 18px;
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+    }
+
+    .requirements {
+      border-block: 1px solid var(--line);
+      background: rgba(255,255,255,.26);
+    }
+    .requirements-inner {
+      max-width: 1230px;
+      margin: 0 auto;
+      padding: 38px 28px 42px;
+    }
+    .requirement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .requirement {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .requirement strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .requirement p { margin: 0; }
+    .must-not {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 42px;
+      max-width: 1230px;
+      margin: 0 auto;
+      padding: 34px 28px 60px;
+    }
+    aside {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+    }
+    aside a {
+      display: block;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+    aside a small {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+    main { min-width: 0; }
+    .controls { padding: 0 0 4px; }
+    .topics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .topics button {
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      font-size: 12px;
+    }
+    .topics button[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      font-size: 14px;
+    }
+    #count {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .challenge {
+      min-width: 0;
+      margin: 22px 0;
+      padding: 30px;
+      scroll-margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .abstract {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+    .badges span {
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--tint);
+      color: #863044;
+      font-size: 10px;
+    }
+    .badges .neutral {
+      background: #eef0ed;
+      color: #526064;
+    }
+    .entry {
+      margin: 18px 0;
+      padding-left: 13px;
+      border-left: 2px solid var(--line);
+      font-size: 14px;
+    }
+    .entry strong {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .reading > summary {
+      padding: 12px 0 4px;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .spec {
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr);
+      gap: 0;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .spec dt,
+    .spec dd {
+      margin: 0;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec dt {
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .spec dd ul { margin: 0; padding-left: 20px; }
+    .spec dd li { margin: 4px 0; }
+    .critical { color: #7e2435; }
+    .source-line {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    #empty {
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .updated {
+      max-width: 1230px;
+      margin: -28px auto 0;
+      padding: 0 28px 32px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      aside { display: none; position: static; }
+      .hero { padding-top: 35px; }
+    }
+    @media (max-width: 680px) {
+      .requirement-grid { grid-template-columns: 1fr; }
+      .must-not { grid-column: auto; }
+      .spec { grid-template-columns: 1fr; }
+      .spec dt { padding-bottom: 2px; border-bottom: 0; }
+      .spec dd { padding-top: 3px; }
+    }
+    @media (max-width: 520px) {
+      header { padding: 18px; }
+      header nav { gap: 16px; font-size: 12px; }
+      .hero, .layout, .requirements-inner { padding-inline: 16px; }
+      .updated { padding-inline: 16px; }
+      .challenge { padding: 20px 18px; }
+      h2 { font-size: 26px; }
+      h3 { font-size: 21px; }
+      .metrics { gap: 24px; }
+    }
+    @media print {
+      header, aside, .controls, .reading > summary { display: none; }
+      body { background: #fff; }
+      .hero { padding: 0 0 24px; }
+      .layout { display: block; padding: 0; }
+      .requirements { border: 0; }
+      .requirements-inner { padding: 0; }
+      .challenge { break-inside: avoid; border: 0; padding: 16px 0; }
+      .reading[open] > summary { display: none; }
+      .reading:not([open]) .challenge-body { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#challenges">Skip to topics</a>
+
+  <header>
+    <a class="brand" href="#top">REGRESSION ANALYSIS <small>Fall 2026 · Data challenges</small></a>
+    <nav aria-label="Page sections">
+      <a href="#requirements">Project requirements</a>
+      <a href="#challenges">Topics</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="eyebrow">Course project · 30% of final grade</p>
+    <h1>Data challenges</h1>
+    <p class="lead">For this project, choose a question to study using regression or a related method. Explain your approach, evaluate the results, and discuss what the analysis tells you about the question.</p>
+    <div class="metrics" aria-label="Project facts">
+      <span><b>10</b>project topics</span>
+      <span><b>30%</b>of final grade</span>
+      <span><b>1–3</b>students per team</span>
+      <span><b>5</b>evaluation dimensions</span>
+    </div>
+    <p class="notice"><strong>Team size:</strong> You may work individually or in a team of up to three students. Teams may include students from different course sections.</p>
+  </section>
+
+  <section class="requirements" id="requirements">
+    <div class="requirements-inner">
+      <p class="eyebrow">Project requirements</p>
+      <h2>How projects are evaluated</h2>
+      <p class="lead">Choose a question that is worth investigating. You have flexibility in the scope of the project and the methods you use. We will evaluate the question, your reasoning, the evidence for your conclusions, and what the analysis contributes to understanding the topic. AI can help with coding and routine model fitting. An excellent project also shows careful reasoning and independent work, with results that you have checked.</p>
+      <div class="requirement-grid">
+        <div class="requirement">
+          <strong>1 · Question and its relevance</strong>
+          <p>The question is clear, worth investigating, and answerable with the available data. An excellent project explains how the answer would improve our understanding of the topic or inform a decision.</p>
+        </div>
+        <div class="requirement">
+          <strong>2 · Understanding the data and choosing an approach</strong>
+          <p>The analysis accounts for how the data were collected, what they measure, and the features of the data that affect the conclusions. You explain the reasons for important data and modeling choices and examine them in enough detail to address the question.</p>
+        </div>
+        <div class="requirement">
+          <strong>3 · Evidence for the conclusions</strong>
+          <p>The evaluation provides evidence for the claims in the report and checks the main findings carefully. An excellent project investigates evidence that could change its main conclusion and explains how stable the findings are and where they apply.</p>
+        </div>
+        <div class="requirement">
+          <strong>4 · Findings and independent contribution</strong>
+          <p>The analysis produces specific findings supported by evidence and explains what they mean for the topic. A contribution could be a useful new question, a reassessment of an existing conclusion, an explanation of why an approach fails, or a better understanding of a practical tradeoff.</p>
+        </div>
+        <div class="requirement must-not"><strong>5 · Communication, reproducibility, and understanding</strong><p>The report explains how the evidence answers the question and supports the conclusions. The main results can be reproduced. You can explain the reasons for your key decisions, including how you checked any work completed with AI assistance.</p></div>
+      </div>
+      <p class="notice" style="margin-top:28px"><strong>A good project</strong> answers a worthwhile question with appropriate analysis, reliable evidence, and a clear account of its limitations. <strong>An excellent project</strong> examines the question in greater depth, shows independent judgment, and makes a significant contribution to understanding the topic. Its main findings are supported by careful checks. A thorough explanation of why an expected improvement did not occur, or why the evidence is inconclusive, can also make an excellent project. Grades do not depend on the number of models, technical complexity, dataset size, or leaderboard rank. You are not expected to produce research suitable for publication.</p>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside aria-label="Challenge navigation">
+      <p class="eyebrow">Topics</p>
+      <a href="#housing"><small>01 · BUSINESS</small>Housing prices</a>
+      <a href="#rossmann"><small>02 · BUSINESS</small>Retail sales</a>
+      <a href="#ashrae"><small>03 · ENERGY</small>Building energy</a>
+      <a href="#dengai"><small>04 · PUBLIC HEALTH</small>Dengue case counts</a>
+      <a href="#parkinsons"><small>05 · BIOMEDICAL</small>Parkinson's symptom severity</a>
+      <a href="#rnaseq"><small>06 · GENOMICS</small>RNA-Seq classification</a>
+      <a href="#superconductivity"><small>07 · MATERIALS</small>Critical temperature</a>
+      <a href="#concrete"><small>08 · ENGINEERING</small>Concrete strength</a>
+      <a href="#bikesharing"><small>09 · TRANSPORTATION</small>Bike-sharing demand</a>
+      <a href="#factors"><small>10 · FINANCE</small>Financial factor models</a>
+    </aside>
+
+    <main id="challenges">
+      <div class="controls">
+        <p class="eyebrow">Project topics</p>
+        <div class="topics" role="group" aria-label="Filter topics by subject">
+          <button type="button" data-topic="all" aria-pressed="true">All</button>
+          <button type="button" data-topic="business" aria-pressed="false">Business</button>
+          <button type="button" data-topic="science" aria-pressed="false">Science & health</button>
+          <button type="button" data-topic="systems" aria-pressed="false">Energy & transportation</button>
+          <button type="button" data-topic="finance" aria-pressed="false">Finance</button>
+        </div>
+        <label for="search">Search topics</label>
+        <input id="search" type="search" placeholder="For example: housing, weather, uncertainty">
+        <p id="count" role="status" aria-live="polite">10 topics</p>
+      </div>
+
+      <article class="challenge" id="housing" data-topic="business">
+        <div class="card-top"><span>Business · Real estate</span><span>01</span></div>
+        <h3>Housing prices and model interpretation</h3>
+        <p class="abstract">Study Ames housing sale prices and the housing characteristics associated with them. Examine whether these relationships are consistent across models and groups of homes.</p>
+        <div class="badges"><span>Recommended</span><span class="neutral">Moderate</span><span class="neutral">Kaggle account required</span></div>
+        <details class="reading" open>
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The Ames housing dataset contains sale prices and documented housing attributes. The outcome is <code>SalePrice</code>.</dd>
+              <dt>Possible questions</dt>
+              <dd>Possible questions concern model interpretation, the stability of important predictors, differences between neighborhoods, errors at different price levels, or how modeling choices affect the conclusions.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>A focused question can help you examine what a housing price model captures and where its predictions are less accurate. For example, you could study whether the same housing characteristics remain important across resamples or market segments.</dd>
+              <dt>About the data</dt>
+              <dd>Some missing categories indicate that a feature is absent, rather than unknown. Many public solutions are available, so your contribution should come from your question and analysis. An association between a housing characteristic and price does not establish the effect of renovating a home.</dd>
+              <dt>Data access</dt>
+              <dd>Create a Kaggle account and accept the competition rules. You must sign in and download the data yourself.</dd>
+            </dl>
+            <p class="source-line"><a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques">Competition and data ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="rossmann" data-topic="business">
+        <div class="card-top"><span>Business · Retail</span><span>02</span></div>
+        <h3>Retail sales, promotions, and seasonality</h3>
+        <p class="abstract">Predict future store sales using store characteristics, promotions, and calendar information. Examine which stores or periods have the largest forecast errors.</p>
+        <div class="badges"><span>Recommended</span><span class="neutral">Moderate to advanced</span><span class="neutral">Kaggle account required</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The Rossmann dataset contains daily sales and store information. Use approximately 50–100 stores with sufficient sales history, and document how you selected them so that the selection can be reproduced.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could examine sales during promotions, differences between stores, seasonal patterns, pooled and store-specific models, forecast stability, or performance for unusual stores and periods.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>A useful starting point is a realistic decision that requires a sales forecast. Evaluating predictions for later periods can help you understand whether patterns learned from store histories continue to hold and why errors differ between stores.</dd>
+              <dt>About the data</dt>
+              <dd>Store closures, zero sales, and promotions affect the interpretation of the data. The forecasting question also depends on when predictors become available. Using the observed number of customers on the day of sale is a different task from forecasting sales in advance.</dd>
+              <dt>Data access</dt>
+              <dd>Create a Kaggle account and accept the competition rules.</dd>
+            </dl>
+            <p class="source-line"><a href="https://www.kaggle.com/c/rossmann-store-sales/data">Data ↗</a> · <a href="https://www.kaggle.com/c/rossmann-store-sales/overview">Competition description ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="ashrae" data-topic="systems">
+        <div class="card-top"><span>Energy · Sustainability</span><span>03</span></div>
+        <h3>Building energy consumption</h3>
+        <p class="abstract">Examine how energy consumption varies with weather, building characteristics, and time, including differences between buildings and seasons.</p>
+        <div class="badges"><span class="neutral">Advanced</span><span class="neutral">Large multi-table data</span><span>Confirm access before choosing</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The ASHRAE dataset contains hourly meter readings, weather records, and building information. The full competition dataset is approximately 2.61 GB.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could study sensitivity to weather, differences between buildings or seasons, predictions for new buildings, unusual consumption patterns, or the effects of temporal aggregation and data quality.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>A manageable subset can support a detailed study of a specific question. For example, careful preparation of the meter and weather data may help explain why prediction errors vary between buildings or seasons.</dd>
+              <dt>About the data</dt>
+              <dd>The data are large and distributed across several tables. Timestamps, missing weather observations, zero meter readings, and measurement units can affect the results. Electricity readings at site 0 use a different unit.</dd>
+              <dt>Data access</dt>
+              <dd>The data are available through the competition's Kaggle Data tab. After registering, confirm that you can download them before choosing this topic.</dd>
+            </dl>
+            <p class="source-line"><a href="https://www.kaggle.com/competitions/ashrae-energy-prediction/data">Data ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="dengai" data-topic="science">
+        <div class="card-top"><span>Public health · Climate</span><span>04</span></div>
+        <h3>Climate and dengue case counts</h3>
+        <p class="abstract">Predict weekly dengue case counts using climate and environmental measurements. Examine whether a model performs similarly in two cities.</p>
+        <div class="badges"><span>Recommended</span><span class="neutral">Moderate</span><span class="neutral">DrivenData account required</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The dataset contains weekly observations for San Juan and Iquitos. The outcome is the weekly dengue case count, with weather, vegetation, and calendar variables available as predictors.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could study differences and similarities between cities, delayed relationships with weather, nonlinear climate relationships, outbreak prediction, transfer between cities, or uncertainty in predictions.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>Considering how a forecast would be used can help you decide how to evaluate it. You might examine whether patterns hold in later periods and whether errors during weeks with many cases are more consequential than average prediction errors.</dd>
+              <dt>About the data</dt>
+              <dd>Predicting case counts using information from the same week differs from forecasting them in advance. Dates, lagged variables, and missing environmental measurements need careful handling, especially when deciding which information would be available at the time of a forecast.</dd>
+              <dt>Data access</dt>
+              <dd>Create a DrivenData account, join the practice competition, and download the files from the Data tab.</dd>
+            </dl>
+            <p class="source-line"><a href="https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/page/82/">Problem description and data dictionary ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="parkinsons" data-topic="science">
+        <div class="card-top"><span>Biomedical</span><span>05</span></div>
+        <h3>Voice measurements and Parkinson's symptom severity</h3>
+        <p class="abstract">Predict symptom severity using voice measurements and evaluate performance for patients whose recordings were not used in training.</p>
+        <div class="badges"><span class="neutral">Moderate</span><span class="neutral">Public UCI download</span><span class="neutral">5,875 records · 42 patients</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>Use the UCI Parkinsons Telemonitoring dataset. Choose either the motor UPDRS score or the total UPDRS score as the outcome.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could compare prediction for new patients with prediction of later measurements for known patients. Other questions concern variation between and within patients, patient-specific models, the stability of important predictors, or uncertainty.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>The repeated recordings make this dataset useful for examining different prediction settings. Comparing results for new and known patients can help clarify what conclusions the data from 42 patients support and where the evidence is limited.</dd>
+              <dt>About the data</dt>
+              <dd>The dataset contains 5,875 recordings from 42 patients. The UPDRS values are interpolated. Using the other UPDRS score as a predictor may dominate the prediction and make it difficult to assess what the voice measurements contribute.</dd>
+              <dt>Data access</dt>
+              <dd>Download the data directly from UCI without an account. License: CC BY 4.0.</dd>
+            </dl>
+            <p class="source-line"><a href="https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring">Dataset ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="rnaseq" data-topic="science">
+        <div class="card-top"><span>Genomics · Classification</span><span>06</span></div>
+        <h3>Gene expression and cancer type classification</h3>
+        <p class="abstract">Use gene expression measurements to classify cancer types. Examine prediction accuracy, the number of features used, and the stability of feature selection.</p>
+        <div class="badges"><span>Recommended</span><span class="neutral">Moderate to advanced</span><span class="neutral">801 samples · 20,531 features</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The UCI RNA-Seq cancer dataset contains five tumor classes. Choose and state one pair of classes before beginning the primary binary classification analysis. Multiclass analysis is optional.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could study prediction with many more features than samples, sparse models and low-dimensional representations, feature-selection stability, calibration, confusion between classes, or sensitivity to small samples.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>High accuracy may leave questions about the model unanswered. You could examine how modeling choices affect stability and uncertainty, or whether a small set of predictive features has a clear biological interpretation.</dd>
+              <dt>About the data</dt>
+              <dd>The dataset contains 801 samples and 20,531 features. Feature names are anonymized. Any step that learns features from the data is part of the model and needs to be included in its evaluation.</dd>
+              <dt>Data access</dt>
+              <dd>Download the data directly from UCI without an account. The compressed download is approximately 69.5 MB. License: CC BY 4.0.</dd>
+            </dl>
+            <p class="source-line"><a href="https://archive.ics.uci.edu/dataset/401/gene+expression+cancer+rna+seq">Dataset ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="superconductivity" data-topic="science">
+        <div class="card-top"><span>Materials</span><span>07</span></div>
+        <h3>Superconducting critical temperature</h3>
+        <p class="abstract">Predict superconducting critical temperature using composition descriptors and evaluate predictions for compositions not represented in the training data.</p>
+        <div class="badges"><span>Recommended</span><span class="neutral">Moderate</span><span class="neutral">21,263 observations · 81 predictors</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The UCI Superconductivity dataset provides descriptors for predicting critical temperature. You may also use the accompanying composition file.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could compare interpolation with prediction for new compositions, or study redundant descriptors, extrapolation, errors across types of materials, model stability, and uncertainty for unusual compositions.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>Different ways of dividing the data can address different questions about prediction for new materials. A model may perform well on a random split but have larger errors for compositions unlike those in its training data. Explaining this difference could be the focus of the project.</dd>
+              <dt>About the data</dt>
+              <dd>Duplicate or related compositions can make performance on a random split look better than performance on new compositions. The two data files must be aligned correctly. Both contain a copy of the critical-temperature outcome.</dd>
+              <dt>Data access</dt>
+              <dd>Download the data directly from UCI without an account. The compressed download is approximately 7.9 MB. License: CC BY 4.0.</dd>
+            </dl>
+            <p class="source-line"><a href="https://archive.ics.uci.edu/dataset/464/superconductivty">Dataset ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="concrete" data-topic="science">
+        <div class="card-top"><span>Materials · Engineering</span><span>08</span></div>
+        <h3>Concrete composition and compressive strength</h3>
+        <p class="abstract">Examine how concrete strength relates to ingredient proportions and curing age, including predictions for different mixtures or ages.</p>
+        <div class="badges"><span class="neutral">Introductory to moderate</span><span class="neutral">1,030 observations</span><span class="neutral">Public UCI download</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>The UCI Concrete Compressive Strength dataset records strength in MPa and eight variables describing ingredients and age.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could study nonlinear relationships with curing age, interactions between ingredients, predictions for new mixtures, monotonicity, extrapolation, or differences in model conclusions across strength and age ranges.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>This small dataset allows a detailed investigation of a focused question. Knowledge of concrete mixtures or a study of predictions for new mixtures and ages can help explain the results of model comparisons.</dd>
+              <dt>About the data</dt>
+              <dd>Some recipes appear more than once at different ages, which affects what it means to predict a new case. Work on reducing carbon emissions or optimizing mixtures would require additional emissions data, constraints, and engineering validation.</dd>
+              <dt>Data access</dt>
+              <dd>Download the data directly from UCI without an account. License: CC BY 4.0.</dd>
+            </dl>
+            <p class="source-line"><a href="https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength">Dataset ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="bikesharing" data-topic="systems">
+        <div class="card-top"><span>Transportation · Weather</span><span>09</span></div>
+        <h3>Bike-sharing demand and weather</h3>
+        <p class="abstract">Predict hourly bike rentals and examine performance during commuting peaks, weekends, and adverse weather.</p>
+        <div class="badges"><span class="neutral">Introductory to moderate</span><span class="neutral">17,389 hourly observations</span><span class="neutral">Public UCI download</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>Use the hourly UCI Bike Sharing data. The outcome, <code>cnt</code>, is the total number of rentals in an hour.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could study commuting patterns, sensitivity to weather, errors during peak demand, changes over time, holiday use, uncertainty, or the difference between explaining demand with observed conditions and forecasting it in advance.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>A question about system operations or rider behavior can give the analysis a practical purpose. Examining errors in particular periods can help explain performance that an overall error measure may obscure.</dd>
+              <dt>About the data</dt>
+              <dd><code>casual + registered = cnt</code>. These two components therefore cannot be used as predictors of total demand. The counts describe the bike-sharing system as a whole, rather than individual stations.</dd>
+              <dt>Data access</dt>
+              <dd>Download the data directly from UCI without an account. License: CC BY 4.0.</dd>
+            </dl>
+            <p class="source-line"><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Dataset ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="challenge" id="factors" data-topic="finance">
+        <div class="card-top"><span>Finance</span><span>10</span></div>
+        <h3>Industry returns and financial factor models</h3>
+        <p class="abstract">Compare CAPM and multifactor regressions for industry returns. Examine how factor exposures differ between industries and whether they remain stable over time.</p>
+        <div class="badges"><span>Recommended</span><span class="neutral">Moderate</span><span class="neutral">Public direct download</span></div>
+        <details class="reading">
+          <summary>Topic details</summary>
+          <div class="challenge-body">
+            <dl class="spec">
+              <dt>Data and outcome</dt>
+              <dd>Use industry returns, Fama–French factors, and the risk-free rate from the Kenneth French Data Library. Select a fixed monthly period, such as 2000–2025, and approximately 5–10 industries.</dd>
+              <dt>Possible questions</dt>
+              <dd>You could study differences between industries, changes in factor exposures, market periods, patterns left unexplained by a model, rolling estimates, out-of-sample fit, or whether additional factors produce an economically meaningful improvement.</dd>
+              <dt>Developing the analysis</dt>
+              <dd>The financial interpretation depends on whether the model explains returns during the same period or forecasts future returns. Examining how relationships change over time can help you assess the conclusions from a regression fitted to the full sample.</dd>
+              <dt>About the data</dt>
+              <dd>The analysis depends on correct date alignment, units, missing-value codes, and excess-return calculations, as well as the version of the data used. Observed factors for a month can help explain that month's returns, but they are not available for a forecast made before the month begins.</dd>
+              <dt>Data access</dt>
+              <dd>CSV and TXT files can be downloaded publicly. A paid market-data API is not required.</dd>
+            </dl>
+            <p class="source-line"><a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">French Data Library ↗</a> · <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html">Industry definitions ↗</a></p>
+          </div>
+        </details>
+      </article>
+
+      <p id="empty" hidden>No topics match your search and selected subject.</p>
+    </main>
+  </div>
+
+  <p class="updated">Last updated: September 14, 2026</p>
+
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.challenge')];
+      const buttons = [...document.querySelectorAll('.topics button')];
+      const search = document.getElementById('search');
+      const count = document.getElementById('count');
+      const empty = document.getElementById('empty');
+      let topic = 'all';
+
+      function applyFilters() {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const topicMatch = topic === 'all' || card.dataset.topic === topic;
+          const textMatch = card.textContent.toLocaleLowerCase().includes(query);
+          const match = topicMatch && textMatch;
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+
+        buttons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
+        });
+
+        count.textContent = `${visible} topic${visible === 1 ? '' : 's'}`;
+        empty.hidden = visible !== 0;
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          topic = button.dataset.topic;
+          applyFilters();
+        });
+      });
+
+      search.addEventListener('input', applyFilters);
+
+      function revealHash() {
+        if (!location.hash) return;
+        const card = document.querySelector(location.hash);
+        if (!card || !card.classList.contains('challenge')) return;
+        topic = 'all';
+        search.value = '';
+        applyFilters();
+        card.querySelector('details').open = true;
+        card.scrollIntoView({ block: 'start' });
+      }
+
+      window.addEventListener('hashchange', revealHash);
+      applyFilters();
+      revealHash();
+    })();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6130ce1c9a21583',t:'MTc5NTgwMjYxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6130ce1c9a21583',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

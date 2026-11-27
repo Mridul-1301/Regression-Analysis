@@ -1,0 +1,23 @@
+[
+  {
+    "file": "industries.zip",
+    "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_CSV.zip",
+    "retrieved_date": "2026-11-27",
+    "sha256": "cee051709825e60cc38f2aff01c2dec52265aa7ea4a1fefa023a2c8114a5166e",
+    "header": "This file was created using the 202609 CRSP database."
+  },
+  {
+    "file": "ff3.zip",
+    "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+    "retrieved_date": "2026-11-27",
+    "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+    "header": "This file was created using the 202609 CRSP database."
+  },
+  {
+    "file": "ff5.zip",
+    "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+    "retrieved_date": "2026-11-27",
+    "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+    "header": "This file was created using the 202609 CRSP database."
+  }
+]

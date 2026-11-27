@@ -1,0 +1,39 @@
+INDUSTRY RETURNS AND FINANCIAL FACTOR MODELS
+5-MINUTE PRESENTATION
+
+These are timed rehearsal notes, not a claim that a recording exists. Explain the figures at the indicated pace. Rehearse and adjust pauses to reach the required duration. Add actual group names and actual human-review activities. Full references: docs/index.html.
+
+SLIDE 1: Industry returns beyond the market factor
+TIME: 00:00–00:35 (35 seconds)
+
+Introduce the research question and fixed sample. Explain that our contribution is a careful evaluation of additional factors, changing exposures, and the difference between explaining returns and forecasting them. State the actual group members’ names.
+
+
+SLIDE 2: Approach and information timing
+TIME: 00:35–01:30 (55 seconds)
+
+Explain that the main evaluation estimates coefficients from earlier outcomes but uses the target month’s realized factors. This tests conditional explanation on later observations, not a forecast made at the start of the month. The forecasting exercise estimates a separate regression using prior-month factors and compares it with an expanding mean. Mention that data alignment and the different FF3/FF5 size definitions required explicit checks.
+
+
+SLIDE 3: The extra step from FF3 to FF5 is modest
+TIME: 01:30–02:35 (65 seconds)
+
+Show the chart and state the central numbers. The reduction from FF3 to FF5 is about 1.5 percent in the average industry RMSE. Nondurables improves by 6.94 percent, while energy becomes worse. Eight industries improve by point estimate, but only nondurables and shops have positive pointwise bootstrap intervals, and the shops interval barely clears zero. These are unadjusted comparisons across industries. Additional factors therefore do not offer a universal advantage.
+
+
+SLIDE 4: Stability and forecasting limit the story
+TIME: 02:35–03:35 (60 seconds)
+
+State the stability result precisely: the midpoint interaction test concerns all slopes plus the intercept, not just market beta. Explain that no individual FF5 alpha remains significant after the ten-industry false-discovery adjustment. Then explain the forecast plot: average industry RMSE is 5.909 for the lagged model and 5.742 for the mean. A model that explains contemporaneous variation need not be a good forecast.
+
+
+SLIDE 5: AI and verification
+TIME: 03:35–04:15 (40 seconds)
+
+Disclose Codex’s role plainly. Cite the failed factor-file equality assertion as an example of why generated code must be checked. The checks reconstruct OLS estimates, verify time and lag alignment, recompute metrics, check units, and verify input hashes. State only the additional human review the group has actually completed.
+
+
+SLIDE 6: Conclusion
+TIME: 04:15–05:00 (45 seconds)
+
+Answer the question: FF5 improves average explanation, but its added value beyond FF3 is small and varies by industry and period. Mention revised historical data and shared portfolio holdings as limitations. There is no causal identification. A next step would test rolling estimation or momentum using a separately designed validation experiment. Point to the research blog and reproducible source files.

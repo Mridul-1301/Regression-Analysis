@@ -1,0 +1,10 @@
+VALIDATION — 2026-11-27
+
+Numerical verification: six unittest checks passed in both staging and the requested project directory.
+All article and slide local href/src targets resolve.
+Browser: article loaded successfully; industry selector changed to Energy and displayed matching computed values.
+All 16 long-deck and 6 short-deck slides navigated successfully, with no horizontal content overflow and no missing chart images at the observed browser viewport.
+Representative slide layouts and all six chart types visually inspected. Presenter-note toggle works.
+Presentation time allocations sum to 1,200 and 300 seconds; actual spoken duration requires rehearsal.
+
+Not completed: GitHub Pages deployment, human authorship review, and presentation recording. No claim of PowerPoint or PDF rendering verification is made.
