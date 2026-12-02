@@ -1,13 +1,16 @@
-RECORDING AND SUBMISSION
+RECORDING AND SUBMISSION — BEYOND BETA, TEAM 14
 
 1. Read the article and rerun the analysis. Resolve questions before rehearsing.
 2. Review the Beyond Beta byline and each speaker’s account of the checks in AI_USAGE.md.
 3. Open the 20-minute deck. Arrow keys navigate; N shows notes. Hide notes before recording unless using a separate presenter screen.
 4. Rehearse against speaker-notes-20.txt. The allocations total 20 minutes, but they are not an audio recording or a guaranteed speaking duration.
 5. Explain the figures and units aloud. Avoid reading every table cell. Keep the conditional-fit versus forecast distinction explicit.
-6. Record the group's own presentation using the course-approved recording software. Check audio and screen legibility.
-7. Rehearse the separate 5-minute deck for the live presentation.
-8. Publish the reviewed /docs site using GitHub Pages. Test the public URL and slides.
-9. Submit the recording and verified blog URL according to the course instructions.
+6. Record the group's own 20-minute presentation. Check audio, screen legibility, and actual duration. Submit the video by December 4, 2026. Confirm the submission destination and cutoff time through the course channel; they are not specified in the supplied announcement.
+7. Prepare one or two slides for the separate three-minute live presentation. The existing five-minute deck is superseded; the three-minute version still needs to be prepared.
+8. Rehearse the live talk with a timer: 30 seconds for the question and motivation, 60 seconds for the data and one important modeling choice, and 90 seconds for one result and what it means. The three-minute limit applies to the entire team.
+9. Have one teammate send the live-talk slides to Yuchen through Canvas Inbox by December 6, 2026, at 11:59 p.m. ET. Include Team 14 in the subject line.
+10. Deliver the three-minute talk on December 8, 2026, after the two-hour exam during the regular class session in Hill Center 116, Busch Campus. Team 14 speaks 13th.
+11. Publish the reviewed docs folder from the Arya branch using GitHub Pages. Test public access, the industry selector, and presentation links, and confirm the deployed content matches the reviewed version.
+12. Submit the publicly accessible research-blog link by December 11, 2026. The supplied announcement does not specify a cutoff time. A ZIP may accompany an early feedback request, but does not replace the required video, slides, or blog link.
 
-Before recording: share the verified blog link with the TA. Ask whether the scope, analysis, interpretation, deliverables, and submission formats meet course expectations.
+Early feedback: where possible, share the verified draft blog link with the TA and ask about the scope, analysis, and interpretation. Feedback is helpful preparation, not a stated prerequisite for recording; keep the submission deadlines above.
