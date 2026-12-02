@@ -1,12 +1,12 @@
-INDUSTRY RETURNS AND FINANCIAL FACTOR MODELS
+Beyond Beta · Arya Desai, Mridul Iyer, and Ayush Mehrotra
 5-MINUTE PRESENTATION
 
-These are timed rehearsal notes, not a claim that a recording exists. Explain the figures at the indicated pace. Rehearse and adjust pauses to reach the required duration. Add actual group names and actual human-review activities. Full references: docs/index.html.
+Rehearse with the figures visible. Full references: docs/index.html.
 
 SLIDE 1: Industry returns beyond the market factor
 TIME: 00:00–00:35 (35 seconds)
 
-Introduce the research question and fixed sample. Explain that our contribution is a careful evaluation of additional factors, changing exposures, and the difference between explaining returns and forecasting them. State the actual group members’ names.
+Introduce Beyond Beta and the fixed sample. Distinguish explaining realized returns from forecasting them.
 
 
 SLIDE 2: Approach and information timing
@@ -30,7 +30,7 @@ State the stability result precisely: the midpoint interaction test concerns all
 SLIDE 5: AI and verification
 TIME: 03:35–04:15 (40 seconds)
 
-Disclose Codex’s role plainly. Cite the failed factor-file equality assertion as an example of why generated code must be checked. The checks reconstruct OLS estimates, verify time and lag alignment, recompute metrics, check units, and verify input hashes. State only the additional human review the group has actually completed.
+Explain why the team retained a controlled three-factor comparison. Arya traced January 2000 nondurables to the source files (−5.13 pp excess return). Mridul recomputed Energy’s FF5 RMSE (5.974 pp). Ayush verified the recorded training cutoff in all 1,320 evaluation rows.
 
 
 SLIDE 6: Conclusion

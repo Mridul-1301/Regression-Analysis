@@ -1,16 +1,13 @@
 RECORDING AND SUBMISSION
 
 1. Read the article and rerun the analysis. Resolve questions before rehearsing.
-2. Add actual names, course details, and any completed human-review activities.
+2. Review the Beyond Beta byline and each speaker’s account of the checks in AI_USAGE.md.
 3. Open the 20-minute deck. Arrow keys navigate; N shows notes. Hide notes before recording unless using a separate presenter screen.
 4. Rehearse against speaker-notes-20.txt. The allocations total 20 minutes, but they are not an audio recording or a guaranteed speaking duration.
 5. Explain the figures and units aloud. Avoid reading every table cell. Keep the conditional-fit versus forecast distinction explicit.
 6. Record the group's own presentation using the course-approved recording software. Check audio and screen legibility.
-7. Rehearse the separate 5-minute deck if that requirement also applies. Its allocations total five minutes.
+7. Rehearse the separate 5-minute deck for the live presentation.
 8. Publish the reviewed /docs site using GitHub Pages. Test the public URL and slides.
 9. Submit the recording and verified blog URL according to the course instructions.
 
-OPEN QUESTIONS FOR THE GROUP
-- Which duration is required for which course event? Both versions are supplied.
-- Who are the authors and presenters?
-- Which GitHub account and repository will host the final blog?
+Before recording: share the verified blog link with the TA. Ask whether the scope, analysis, interpretation, deliverables, and submission formats meet course expectations.

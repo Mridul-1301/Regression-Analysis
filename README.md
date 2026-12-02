@@ -1,5 +1,9 @@
 # Industry returns and financial factor models
 
+**Beyond Beta** · Arya Desai, Mridul Iyer, and Ayush Mehrotra · Rutgers Graduate Regression Analysis (16:960:563)
+
+Recording roles: Arya introduces the question, data, and adjusted R² results; Mridul covers the models, evaluation design, and conditional errors; Ayush covers stability, forecasting, AI assistance, limitations, and conclusions.
+
 A reproducible solution to Regression Analysis Challenge 10. The project compares CAPM, published Fama–French three-factor and five-factor models, a controlled nested comparison, and a separately estimated lagged-factor forecast.
 
 ## Start here
@@ -62,7 +66,7 @@ tests/               Independent numerical and alignment checks
 
 Project repository: [Mridul-1301/Regression-Analysis](https://github.com/Mridul-1301/Regression-Analysis). The project files are versioned here; GitHub Pages deployment is a separate step.
 
-1. Review the analysis and AI disclosure. Add actual group names and course details to the report and decks.
+1. Review the analysis and AI disclosure. Confirm the Pages source branch contains the version being shared with the TA.
 2. Use this repository for the project. Preserve the data-source acknowledgments. The source data remain subject to the provider's terms; no blanket license is asserted over them.
 3. In the repository's **Settings → Pages**, choose **Deploy from a branch**, select your main branch, and set the folder to **/docs**.
 4. Save and wait for deployment. The ordinary project URL is `https://mridul-1301.github.io/Regression-Analysis/`.
@@ -82,4 +86,4 @@ The static site uses relative links and `.nojekyll`, so it can live under a repo
 
 ## Required human completion
 
-Review and understand the statistical choices; add real group authorship; record the 20-minute presentation; prepare the 5-minute delivery if required; publish the blog to the selected GitHub repository. The files do not claim those actions have already occurred.
+Verify the public blog and request TA feedback before recording the 20-minute presentation and rehearsing the 5-minute live delivery.

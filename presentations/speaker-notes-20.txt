@@ -1,12 +1,13 @@
-INDUSTRY RETURNS AND FINANCIAL FACTOR MODELS
+Beyond Beta · Arya Desai, Mridul Iyer, and Ayush Mehrotra
 20-MINUTE PRESENTATION
+Recording: Arya (slides 1–4 and 8), Mridul (5–7 and 9–10), Ayush (11–16).
 
-These are timed rehearsal notes, not a claim that a recording exists. Explain the figures at the indicated pace. Rehearse and adjust pauses to reach the required duration. Add actual group names and actual human-review activities. Full references: docs/index.html.
+Rehearse with the figures visible. Full references: docs/index.html.
 
 SLIDE 1: Industry returns beyond the market factor
 TIME: 00:00–00:30 (30 seconds)
 
-Introduce the research question: how much do extra financial factors explain, and do their advantages persist in later months? Our project studies ten US industry portfolios over 26 complete calendar years. The central result is nuanced. Additional factors improve average explanatory fit, but the increment from three to five factors is modest in later observations. A model using last month’s factors also fails to beat a historical-mean forecast. State the group members’ actual names here before recording. Preview the sequence: data and definitions, evaluation design, findings, then AI use and limitations.
+Introduce Beyond Beta and ask: how much do extra financial factors explain, and does their advantage persist in later months? Preview the contrast between the same-month explanation and the forecast using last month’s factors.
 
 
 SLIDE 2: The research question
@@ -90,7 +91,7 @@ The pooled RMSE comparison adds context. In 2015–2019, FF3 falls from 2.631 to
 SLIDE 15: How AI contributed
 TIME: 17:45–18:45 (60 seconds)
 
-Be candid about the division of work. Codex assisted with design, code, source retrieval, interpretation drafts, and presentation materials. The numbers came from executed code on public data, not generated observations. A concrete example of productive verification was an assertion that expected market factors in the two files to agree. The assertion failed, prompting inspection and an explicit controlled comparison. Automated tests separately reconstruct OLS coefficients with NumPy, check the first evaluation-month calculation and lag alignment, recalculate reported RMSEs, verify excess-return arithmetic, and confirm data hashes. These are useful implementation checks, not an independent scientific review of every inference. Before recording, describe the additional checks the group actually performed, and do not claim human review that has not happened.
+All three authors contributed to coding with AI assistance. Codex also assisted with design, source retrieval, figures, interpretation drafts, and presentation materials. A failed assertion about factor-file agreement led to a controlled comparison. Six automated tests check numerical implementation. Arya traced January 2000 nondurables to the source files (−5.13 pp excess return). Mridul recomputed Energy’s FF5 RMSE (5.974 pp). Ayush verified the recorded training cutoff in all 1,320 evaluation rows.
 
 
 SLIDE 16: What we learned

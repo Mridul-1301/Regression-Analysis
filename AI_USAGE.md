@@ -23,10 +23,12 @@ Six automated tests cover:
 
 These tests are implementation checks. They do not independently establish causality, an optimal model, or the truth of all narrative interpretations. The model choices are exploratory and were not externally preregistered.
 
-## Group review to complete
+## Human review performed
 
-Read the code and rerun it. Manually verify at least one raw-data month and its excess return. Explain why contemporaneous factor evaluation is not a forecast. Check the inference, multiple comparisons, influence sensitivity, and limitations. Add a factual account of the human work actually completed, including any corrections, before submission.
+With step-by-step AI guidance, Arya Desai read the January 2000 consumer nondurables return (−4.72%) from the archived monthly value-weighted industry panel and the risk-free rate (0.41%) from the archived FF5 file. Arya subtracted the two and confirmed that −5.13 percentage points matched `excess_NoDur` in `data/processed/monthly.csv`. In the January 2015 timing walkthrough, Arya explained that January’s full-month market return was unknown until month-end, so using it explains a realized return rather than forecasting it at the start of January.
+
+The team reports that Mridul Iyer recomputed Energy’s five-factor RMSE from the monthly errors in `results/predictions.csv`: 5.974 percentage points, matching `results/out_of_sample.csv` after rounding. Ayush Mehrotra checked the recorded training cutoffs: in all 1,320 industry-month rows, `train_end` was the month immediately preceding `month`. This checks the dates recorded in the table; the separate automated lag test checks the calculation.
 
 ## Suggested presentation disclosure
 
-“Codex assisted with design, programming, figures, and writing. We used publicly archived observations, executed the analyses, and checked the numerical workflow. [Describe the specific additional review our group actually performed.] AI assistance did not replace our responsibility to understand the models or justify the conclusions.”
+“All three members of Beyond Beta contributed to coding with Codex assistance. Codex also helped design the study, retrieve data, produce figures, and draft the text. Arya traced one excess return to the source files; Mridul recalculated Energy’s five-factor error; Ayush checked the training cutoff dates.”
