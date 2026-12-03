@@ -1,84 +1,239 @@
-"""Build portable HTML slide decks and timed presenter notes."""
-from pathlib import Path
-import html,csv
-ROOT=Path(__file__).resolve().parents[1]
-BYLINE='Beyond Beta · Team 14 · Arya Desai, Mridul Iyer, and Ayush Mehrotra'
-with (ROOT/'results/grs.csv').open() as f:
-    GRS={row['model']:row for row in csv.DictReader(f)}
-GRS_FF5_P=float(GRS['FF5']['p'])
-CHECKS='Arya traced January 2000 nondurables to the source files (−5.13 pp excess return). Mridul recomputed Energy’s FF5 RMSE (5.974 pp). Ayush verified the recorded training cutoff in all 1,320 evaluation rows.'
-# title, duration in seconds, body, figure, presenter notes
-slides=[
-('Industry returns beyond the market factor',30,
- BYLINE+'<br>CAPM and Fama–French models · Ten US industries · 2000–2025',None,
- 'Hello, we are Arya, Ayush, and Mridul, Team 14, Beyond Beta. Our project asks how much financial factors help explain monthly industry returns. We compare a model based only on the market with models that add other stock-return patterns. We then ask whether that better explanation also helps predict a future month. Those two questions lead to very different results.'),
-('The research question',60,
- 'How much do additional factors improve industry-return models?<ul><li>Compare explanation across industries</li><li>Evaluate later months with earlier coefficients</li><li>Check whether exposures remain stable</li></ul>',None,
- "Industries often rise and fall with the overall stock market. However, a technology portfolio and a utility portfolio may respond differently. That motivates our main question: how well can a few broad stock-market patterns explain changes in each industry's returns over time?\n\nA factor is one of those patterns, measured as a monthly return. For example, a size factor compares the returns of smaller and larger companies. We ask whether adding factors improves explanation enough to justify a more complicated model.\n\nWe also check whether relationships change over the years and whether estimates learned from earlier months remain useful later. Finally, we try a separate forecast using only information from earlier months. This is a comparison within one dataset, so our findings apply to the industries and dates we studied."),
-('The dataset',60,
- '312 monthly observations per industry<ul><li>All ten value-weighted industry portfolios</li><li>January 2000 through December 2025</li><li>Kenneth French Data Library</li><li>September 2026 database vintage</li></ul>',None,
- "Our data come from the Kenneth French Data Library. We use ten US industry portfolios, each a group of companies in the same broad industry. The portfolios are value-weighted, meaning larger companies receive more weight based on their stock-market value. Their company membership can change over time.\n\nWe use January 2000 through December 2025. That gives 312 monthly observations for each industry. We fit a separate regression to each industry's history. We include all ten industries rather than selecting only those where a model looks successful.\n\nWe saved the original source files so someone else can repeat the calculation. The files use the September 2026 database version, including revisions to earlier observations. Our historical comparison therefore does not recreate exactly what investors could have downloaded at every past date."),
-('Cleaning and factor definitions',90,
- 'Excess return = industry return − risk-free return<ul><li>Use monthly value-weighted rows</li><li>Keep returns in percentage points</li><li>Align dates and check missing codes</li><li>Preserve distinct FF3 and FF5 factor series</li></ul>',None,
- "Before fitting any model, we put the data on a common monthly calendar and check the units. Our outcome is the industry's excess return: its return minus the risk-free return, represented here by a one-month Treasury-bill return.\n\nFor example, an industry return of two percent minus a risk-free return of zero point two percent gives one point eight percentage points. We keep that scale throughout. A stored value of two means two percent, not two hundred percent.\n\nThe source file includes monthly, annual, and differently weighted tables. We select the monthly value-weighted table, check dates for duplicates, and recognize the source's missing-value codes. Our chosen sample has no missing observations, so we do not fill in any data.\n\nWe also found that the published three-factor and five-factor files do not contain identical size factors, and their market factors differ slightly. We keep the published versions for the main comparison. An extra comparison holds the first three factors identical, so it isolates what the two additional factors contribute."),
-('Three interpretable regression models',90,
- '<div class="formula">y = α + β<sub>M</sub>MKT + ε<br>+ β<sub>S</sub>SMB + β<sub>H</sub>HML<br>+ β<sub>R</sub>RMW + β<sub>C</sub>CMA</div><p>Capital Asset Pricing Model (CAPM): market only.<br>Fama–French: three factors (FF3) or five (FF5).</p>',None,
- "The Capital Asset Pricing Model, or CAPM, uses only the market's excess return. We estimate an intercept and a market slope for each industry. The Fama–French three-factor model, called FF3, adds size and value. Fama–French refers to the researchers who developed these models. The five-factor model, FF5, also adds profitability and investment.\n\nHere is what the short labels mean. SMB is small minus big: the return of smaller-company portfolios minus larger-company portfolios. HML is high minus low book-to-market: it compares value stocks with growth stocks. RMW compares companies with stronger and weaker operating profitability. CMA compares companies with lower and higher investment growth. Each is a difference between portfolio returns, not a company's accounting number entered directly into our regression.\n\nBeta is a slope. A market beta of one point two means a one-percentage-point market move is associated with a one-point-two-point industry move, holding the other factors fixed. Alpha is the intercept, the fitted return when all included factors are zero. The error is what the model leaves unexplained. We fit these coefficients by minimizing squared errors, the method called ordinary least squares."),
-('Validation follows time',105,
- 'Initial training: 2000–2014<br>Evaluation: 2015–2025, one month at a time<ul><li>Expand training using prior outcomes only</li><li>Conditional fit uses that month’s observed factors</li><li>Forecasting uses previous-month factors</li><li>Compare against the expanding historical mean</li></ul>',None,
- "We evaluate the models in date order because a realistic prediction cannot learn from future outcomes. First, we fit using January 2000 through December 2014. For January 2015, the coefficients therefore come entirely from earlier months. For February, we add January's observed outcome and fit again. We continue through December 2025, giving 132 evaluation months per industry.\n\nThere are two separate experiments. In the main experiment, we combine those earlier coefficients with January's actual factor returns to explain January's industry return. Those factor returns become known during or after January. This checks whether earlier estimates still explain later observations, but it cannot produce a forecast at the start of January. We call it conditional evaluation because it uses the target month's known factors.\n\nFor the forecast experiment, we fit a different regression: the industry return is related to the previous month's factors. We compare its predictions with a simple baseline, the average industry excess return observed so far. Both use earlier outcomes only. Even this forecast assumes the previous month's factors are available immediately and uses revised historical data. We keep these limitations visible when interpreting the results."),
-('Uncertainty and model checking',75,
- 'Uncertainty checks for changing and related errors<ul><li>Adjusted R² and monthly RMSE</li><li>Paired 12-month block bootstrap</li><li>False-discovery adjustment across industries</li><li>Rolling exposures and a midpoint stability test</li></ul>',None,
- 'We use two main measures. Adjusted R-squared summarizes how much return variation the fitted model explains, with a penalty for adding variables. Root mean squared error, or RMSE, summarizes the size of prediction errors. It squares each error, averages them, and takes the square root. Larger errors receive more weight, and lower RMSE is better.\n\nWe also need uncertainty estimates. Financial errors may be more variable in some periods and related across nearby months. HAC stands for heteroskedasticity and autocorrelation consistent. Our six-lag calculation allows for unequal variability and dependence across nearby months when estimating coefficient uncertainty.\n\nFor model comparisons, we repeatedly resample blocks of twelve consecutive months. This block bootstrap keeps some time dependence together. Finally, because we examine ten industries, we adjust families of significance tests to reduce false discoveries. The adjustments concern uncertainty; they do not change the fitted returns.'),
-('Extra factors improve average fitted explanation',75,
- 'Mean adjusted R²<br><strong>0.585 CAPM · 0.642 FF3 · 0.665 FF5</strong>','fit',
- 'In this chart, each group of bars is one industry. The three colors represent the market-only, three-factor, and five-factor models. The vertical axis is adjusted R-squared. Higher values mean the fitted regression accounts for more month-to-month variation, after allowing for the number of variables.\n\nAveraging equally across the ten industries gives about zero point five eight five for CAPM, zero point six four two for FF3, and zero point six six five for FF5. The additional factors improve average explanation, but the gains vary across industries. These numbers use the full study period, so they do not tell us how well the models predict a month they have not seen.\n\nA separate joint test asks whether the profitability and investment slopes can both be zero within FF5. Eight industries reject that restriction after adjustment. Energy and telecommunications do not. This supports examining those extra factors, but we still need the later-month evaluation.'),
-('Industry exposures differ',75,
- 'Market beta: durables 1.520, utilities 0.595<br>Value exposure: technology −0.425, energy +0.590','exposures',
- "The next chart shows what the five-factor model says about industry differences. Read one row as one industry and one column as one factor. Each cell gives an estimated slope. The color shows its size and sign, not whether it passes a significance test.\n\nConsumer durables has a market slope of about one point five two, while utilities has about zero point six zero. That means durables moves more strongly with the market in this fitted relationship. Technology has a negative value-factor slope, about minus zero point four three, while energy has a positive slope, about zero point five nine.\n\nThese patterns help explain why market exposure alone gives an incomplete description. They are associations between return series. They do not show that changing a company's profitability or accounting ratio would cause a particular stock return. The downloadable coefficient table provides uncertainty intervals around the estimates."),
-('Later-period gains are modest and uneven',105,
- 'Average industry RMSE: FF3 3.460 → FF5 3.406 pp<br>About 1.5% improvement in the mean RMSE','holdout',
- "Now we turn to later months, from 2015 through 2025. Remember that the coefficients come from earlier data, but the factors are from the same month as the return being explained. The vertical axis shows monthly root mean squared error, in percentage points. Lower bars are better.\n\nAveraging the ten industry errors gives three point six five four for CAPM, three point four six zero for FF3, and three point four zero six for FF5. Going from FF3 to FF5 lowers that average by about one point five percent. This is a relative reduction in error, not a one-point-five percentage-point increase in investment returns.\n\nThe benefit differs by industry. Nondurables improves by about six point nine percent, while energy's error gets about one point eight percent larger. FF5 has a lower error in eight industries, although some differences are tiny.\n\nUncertainty makes the conclusion more cautious. Eight of the ten main improvement intervals include zero. Nondurables and shops have positive intervals with twelve-month blocks, but both include zero when we use six-month blocks. The controlled comparison with identical first-three factors tells a similar story. Extra factors help somewhat, but the improvement beyond FF3 is modest and sensitive to how we assess uncertainty."),
-('Full-period exposures hide changes',75,
- 'The midpoint test rejects stability in 8 of 10 industries<br>Rolling windows contain 60 months','rolling',
- 'So far, each industry has had one set of full-period coefficients. That can hide changes over twenty-six years. Here, we estimate FF5 repeatedly using windows of sixty months, or five years. The line shows the market slope in each window. The shaded area shows uncertainty around that estimate.\n\nA separate test splits the sample at January 2013 and asks whether the intercept and all five slopes can remain the same across the two periods. Eight industries reject that combined restriction after adjustment. Nondurables and utilities do not.\n\nThis does not mean that every market slope changed, because the test also includes the other slopes and the intercept. It also does not discover the true date of a change. The split is a chosen midpoint. The useful lesson is that one coefficient estimated over the whole period can average together different relationships.'),
-('Alpha evidence weakens after adjustment',75,
- f'No FF5 alpha passes a 5% false-discovery threshold<br>Classical joint GRS: FF5 p = {GRS_FF5_P:.3f} (stronger assumptions)','alpha',
- "Alpha is the intercept: the average return component the factor contributions leave behind. The chart shows each industry's FF5 alpha and its uncertainty interval. Technology's estimate is zero point three one two percentage points per month. However, after allowing for ten industry tests, no individual FF5 alpha passes our five-percent threshold. That does not prove every alpha is zero.\n\nWe also run the Gibbons–Ross–Shanken test, or GRS, which asks whether all ten intercepts can be zero together. Its p-values are about zero point zero eight nine for CAPM, zero point zero four nine for FF3, and zero point zero seven four for FF5. FF3 narrowly rejects at five percent.\n\nMean absolute alpha falls from zero point one nine six to zero point one seven six to zero point one six seven points as we move across the three models. But GRS assumes stable relationships and independent, normally distributed errors with constant covariance. Our diagnostics raise concerns about those assumptions, so this is a supplementary result, not a decisive ranking."),
-('Lagged factors fail to beat the mean',75,
- 'Average monthly RMSE: 5.909 versus 5.742 pp<br>The lagged model loses in all ten industries','forecast',
- "This is the separate forecasting experiment. Here, we use the previous month's factors, so the model cannot use the target month's realized factor returns. We fit the regression again using that earlier-information setup. The comparison is the expanding historical mean: for each industry, simply predict its average excess return observed so far.\n\nThe lagged-factor model has average monthly RMSE of five point nine zero nine percentage points. The historical mean has five point seven four two. The lagged model loses in every one of the ten industries.\n\nThis helps explain why the earlier result must not be described as a forecasting improvement. Same-month factors contain information about what happened during the month. Good explanation with that information does not establish a useful advance prediction. Our result concerns one simple lagged model, using revised data and an immediate-availability assumption. It does not show that every possible financial forecast must fail."),
-('Stress tests qualify the conclusion',75,
- 'FF5’s incremental gain weakens after 2020<ul><li>Removing two crisis months preserves a small average gain</li><li>Influential observations change alpha estimates</li><li>Residual dependence remains in some industries</li></ul>',None,
- "We checked whether a few choices were driving the result. First, we separated the evaluation period. From 2015 through 2019, pooled RMSE falls from two point six three one under FF3 to two point five four six under FF5. From 2020 through 2025, the numbers are almost equal: four point eight four zero and four point eight three three. The extra gain is much weaker in the later period.\n\nSecond, excluding March and April 2020 from scoring still leaves a small FF5 advantage. Those months remain available in later training windows.\n\nThird, we checked observations with unusually large influence on the fitted regression. Removing them lowers technology's alpha from zero point three one two to zero point one nine three. We report this as a coefficient comparison only. Deleting selected months creates gaps and complicates uncertainty calculations. These checks help us understand sensitivity; they do not justify deleting genuine extreme returns from the main study."),
-('How AI contributed',60,
- 'Codex helped implement and explain the analysis<ul><li>Data parsing, regressions, checks, figures, and drafts</li><li>A failed assertion exposed factor-file differences</li><li>Independent numerical checks verified key outputs</li><li>Student review and understanding remain essential</li></ul>',None,
- "All three of us contributed to coding with Codex assistance. AI helped with source retrieval, data parsing, model code, figures, checks, and explanation drafts. We evaluated the outputs rather than treating generated code as automatically correct.\n\nOne useful correction came from an assumption that the factor files matched. A check failed, and we investigated the differences instead of removing the check. Later review corrected inference after dropping selected months and tested whether the uncertainty results changed with block length.\n\nWe also checked the calculations directly. Arya traced one excess return to the source observations. Mridul recalculated energy's error measure. Ayush checked that every recorded training cutoff preceded the target month. Independent numerical checks reconstructed estimates and predictions. This process made the implementation more reliable, while leaving us responsible for understanding and explaining the findings."),
-('What we learned',75,
- 'Extra factors describe useful industry differences.<br><br>The gain beyond FF3 is small and unstable across periods.<br><br>Explanatory performance does not establish forecasting or causality.',None,
- 'Our main question was whether extra financial factors help explain changes in industry returns over time. They do add explanatory information in this sample. Different industries have different relationships with the factors, and the richer models improve average fitted explanation.\n\nHowever, the extra step from three factors to five brings a small and uneven gain in later months. The uncertainty depends on how we resample the data, and the relationships change over time. The separate lagged-factor forecast does not beat the historical mean in any industry. The joint-alpha check adds another perspective, but its assumptions limit how strongly we should interpret it.\n\nThese are patterns in observed returns. We have no experiment or other design that identifies a causal effect. A next study could test different estimation windows using a separate validation period, or use data as actually published at each historical date. Those are future directions, not results we have already obtained. Our blog provides the sources, code, and tables so readers can inspect and reproduce the evidence.')]
-PREPARATION = ['Goal: introduce the question, not the statistics. A return is the gain or loss on an investment over a period, including distributions in the source data. A factor is a return series used to summarize a broad pattern shared by stocks. Pause after “very different results.”', "Time-series question: explain month-to-month changes within each industry. It differs from asking only why one industry's average return exceeds another's. Our supplementary joint-alpha test adds that average-return perspective. Avoid saying that adding more factors must improve prediction: extra variables can improve fitted R-squared without improving later errors.", 'There are 3,120 industry-month observations altogether, but each full-period industry regression has 312 rows. Portfolio codes appear on the charts: NoDur = consumer nondurables, Durbl = consumer durables, Manuf = manufacturing, Enrgy = energy, HiTec = high technology, Telcm = telecommunications, Shops = retail/wholesale/selected services, Hlth = health, Utils = utilities, Other = remaining industries. A source-file hash is a digital fingerprint used to detect changed bytes.', 'FF3_common is the three-column subset of the FF5 file: market, size, and value. That makes it nested within FF5, meaning FF5 adds two columns without changing the existing columns. Published FF3 uses a different size-factor construction. Maximum differences in this sample: size 3.51 pp and market 0.06 pp; value and risk-free series agree. Do not subtract the risk-free return again from market excess returns or long-short factor returns. Handoff to Mridul for the model explanation.', 'Read the equation from top to bottom, pointing to the added rows. SMB = Small Minus Big; HML = High Minus Low; RMW = Robust Minus Weak; CMA = Conservative Minus Aggressive. Book-to-market compares accounting equity with stock-market value; “value” is a portfolio classification, not a promise of a bargain. Investment here concerns growth in company assets, not how much an investor buys. OLS = ordinary least squares. Alpha is also the average excess return minus the fitted factor contribution at average factors. It is not automatically skill or a trading opportunity.', 'January 2015 example: the same-month model uses coefficients fitted through December 2014 and January 2015 factors. The lagged model trains factor/outcome pairs through November 2014 factors → December 2014 outcome, then inserts December 2014 factors for January 2015. This is a different fitted regression, not a swap of inputs into same-month coefficients. The expanding mean uses outcomes through December 2014. “Out of sample” here means the target outcome was not used in fitting; it does not make same-month factors available in advance.', 'Heteroskedasticity = changing error variance; autocorrelation = errors related across time. A residual is observed return minus fitted return. HAC uses sample residual covariance information through six monthly lags with weights; it does not guarantee all dependence is handled. A p-value measures how unusual the test statistic would be if the tested zero-effect hypothesis and model assumptions were correct, not the probability the hypothesis is true. Benjamini–Hochberg adjusts within each ten-industry family; a 5% rule aims to limit the expected fraction of false findings among discoveries under its conditions. A pointwise 95% interval concerns one comparison, not 95% simultaneous coverage of all ten. Handoff to Arya for the first result.', 'Use the bars to compare one industry before quoting averages. The average is equally weighted across industry regressions, not one regression fitted to a pooled dataset. The joint slope test is a HAC Wald test of RMW = CMA = 0; it is different from the GRS joint-intercept test on slide 12. Source values: results/summary.json and results/added_factors.csv. Handoff to Mridul for industry differences.', 'A slope describes a one-point change in a factor while holding other included factors fixed. A negative HML slope means returns tend to move against the value-minus-growth spread, conditional on those factors. Avoid saying that technology firms becoming “more valuable” lowers returns. The common holdings inside factors and industry portfolios also contribute to their co-movement. Full-precision examples are in results/coefficients.csv.', 'The plotted values average industry RMSEs, not pooled squared errors. The bootstrap instead uses paired monthly squared-error differences: FF3 error squared minus FF5 error squared. Positive means FF5 improved. Its units are pp squared, so those intervals should not be presented as error bars on this RMSE chart. Main intervals: 12-month circular blocks, 2,000 repetitions, seed 2026; sensitivity: 6/12/24-month blocks, 10,000 repetitions. Shops barely clears zero in the main calculation. All intervals are unadjusted across industries. Handoff to Ayush for stability and the remaining findings.', 'Adjacent rolling windows share 59 of 60 months, so nearby points are strongly related. The shaded intervals are pointwise, not a simultaneous band for the whole curve. An interaction term lets each coefficient change after the chosen date; the joint test checks all six changes together. “Reject stability” means the data conflict with that combined restriction under the inference assumptions. It does not identify the economic cause of a change.', 'Mean absolute alpha averages magnitudes so positive and negative errors cannot cancel. Classical GRS uses the cross-industry residual covariance; it is not ten separate t tests and is not HAC-robust. It tests N = 10 alphas using T = 312 months, with F degrees of freedom (N, T−N−K). Both covariance matrices use divisor T in our formula. The GRS p-values are unadjusted across model specifications. Non-rejection does not establish zero alphas or prove a model correct. FF3_common gives almost the same GRS result as published FF3. Individual technology p = 0.0076, adjusted q = 0.076. See results/grs.csv and Gibbons, Ross, and Shanken (1989), https://doi.org/10.2307/1913625.', 'Forecast R-squared compares total squared error with the expanding-mean baseline: 1 minus model squared-error sum divided by baseline squared-error sum. A negative value means worse errors than that baseline. The five-factor model here predicts with all five previous-month factors and an intercept, fitted to lagged input/outcome pairs. The baseline is recomputed separately for each industry and target month.', 'Pooled RMSE combines squared errors across industry-month observations before taking the square root; it differs from the mean industry RMSE on slide 10. Influence uses Cook’s distance, measuring how much a fitted regression changes when an observation is removed. The threshold is 4/312. No trimmed-sample p-values are reported. Ljung–Box checks dependence across residual lags; Breusch–Pagan checks whether residual variance is associated with regressors. The exploratory tests flag dependence in durables and technology and changing variance in durables. HAC adjusts uncertainty but cannot fix a wrong or changing mean relationship.', "Confirmed examples: January 2000 nondurables −4.72 minus 0.41 = −5.13 pp; Energy FF5 RMSE 5.974 pp; all 1,320 recorded training cutoffs precede the target month. These are the team's accounts confirmed by Arya, not claims that AI observed every human check. Automated tests separately reconstruct predictions at several dates. No invented research observations were used. Verification of code does not prove a model is causal, optimal, or useful for trading.", 'Close with the distinction between explaining a month after its factors are known and forecasting it beforehand. If asked what matters most: size/value add useful description; profitability/investment bring smaller additional gains here; the lagged specification loses to the mean. Do not generalize beyond these ten US value-weighted industry portfolios and this sample. Pause on the final slide before stopping the recording.']
+"""Build the 20-minute teaching deck, then the focused three-minute live deck."""
+import json
+from slide_design import ROOT, rows, bullets, box, columns, flow, spread, bars, render
 
-assert sum(x[1] for x in slides)==1200,sum(x[1] for x in slides)
-STYLE='''*{box-sizing:border-box}body{margin:0;background:#142f37;color:#19343b;font-family:system-ui,sans-serif}a{color:#126b76}.slide{display:none;width:min(1200px,100vw);min-height:675px;margin:25px auto;background:#faf8f3;padding:48px 60px 35px}.slide.active{display:block}.eyebrow{font-size:13px;color:#a43748;font-weight:700;letter-spacing:.12em}h1{font:42px/1.15 Georgia,serif;max-width:1050px;margin:20px 0 28px}.copy{font-size:27px;line-height:1.55}.copy li{margin:12px 0}.copy strong{font-weight:600}.with-figure h1{font-size:36px;margin-bottom:14px}.with-figure .copy{font-size:22px;line-height:1.4}.figure{display:block;width:100%;height:390px;object-fit:contain;margin:12px auto}.formula{font:28px/1.8 Georgia,serif}.source{font-size:12px;color:#5b6e72;margin-top:20px}.toolbar{display:flex;align-items:center;justify-content:center;gap:18px;color:#fff;padding:10px 20px 25px;font-size:14px;flex-wrap:wrap}.toolbar button{padding:9px 16px;font:inherit;background:#faf8f3;color:#19343b;border:0;cursor:pointer}.toolbar a{color:#fff}button:focus,a:focus{outline:3px solid #d8a35e;outline-offset:3px}.notes{display:none;max-width:1100px;margin:20px auto;padding:25px;background:#f2eee5;color:#19343b;font:18px/1.7 system-ui}.notes.show{display:block}.notes #notes-body{white-space:pre-line}.notes h2{font:26px Georgia}.progress{height:4px;background:#a43748;position:fixed;top:0;left:0;transition:width .2s}@media(max-width:750px){.slide{margin:0;padding:25px;min-height:80vh}h1{font-size:34px}.with-figure h1{font-size:30px}.copy{font-size:22px}.with-figure .copy{font-size:19px}.figure{height:auto;max-height:50vh}.notes{margin:10px}}@media print{body{background:white}.slide,.slide.active{display:block;width:100%;height:190mm;min-height:0;margin:0;padding:20mm;break-after:page}.toolbar,.notes,.progress{display:none}.figure{height:110mm}h1{font-size:28pt}.copy{font-size:19pt}@page{size:A4 landscape;margin:0}}'''
-def build(data,minutes):
-    sections=[];notes=[];elapsed=0
-    for k,(title,seconds,copy,figure,note) in enumerate(data,1):
-        start=f'{elapsed//60:02d}:{elapsed%60:02d}';elapsed+=seconds;end=f'{elapsed//60:02d}:{elapsed%60:02d}'
-        footer='Data: Kenneth French Data Library, September 2026 vintage. Results: this project, 2000–2025.'
-        if k in [5,7]:footer+=' Methods: Fama & French (1993, 2015); Newey & West (1987). Full references in the research blog.'
-        sections.append(f'<section class="slide {"with-figure" if figure else ""} {"active" if k==1 else ""}" id="slide-{k}" aria-label="Slide {k}: {html.escape(title)}"><div class="eyebrow">CHALLENGE 10 / {k:02d} OF {len(data):02d}</div><h1>{title}</h1><div class="copy">{copy}</div>'+ (f'<img class="figure" src="assets/{figure}.png" alt="{html.escape(title)}: computed results">' if figure else '')+f'<div class="source">{footer}</div></section>')
-        presenter = 'Arya' if k in [1,2,3,4,8] else 'Mridul' if k in [5,6,7,9,10] else 'Ayush'
-        notes.append(f'SLIDE {k}: {title}\nPRESENTER: {presenter}\nTIME: {start}–{end} ({seconds} seconds)\n\nREAD ALOUD\n{note}\n\nPREPARATION ONLY — DO NOT READ DURING THE TIMED TALK\n{PREPARATION[k-1]}\n')
-    import json
-    js='const notes='+json.dumps(['READ ALOUD\n'+x[4]+'\n\nPREPARATION ONLY — NOT PART OF THE TIMED TALK\n'+PREPARATION[k] for k,x in enumerate(data)])+';const durations='+json.dumps([x[1] for x in data])+''';let i=0;const slides=[...document.querySelectorAll('.slide')];function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;document.getElementById('notes-body').textContent=notes[i];document.getElementById('timing').textContent='Target: '+durations[i]+' seconds';document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#slide-'+(i+1));document.title='Slide '+(i+1)+' · Industry returns';}document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.getElementById('toggle').onclick=()=>{const n=document.getElementById('notes');n.classList.toggle('show');document.getElementById('toggle').setAttribute('aria-pressed',n.classList.contains('show'));};document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='n')document.getElementById('toggle').click();});let initial=parseInt(location.hash.replace('#slide-',''),10);show(Number.isFinite(initial)?initial-1:0);'''
-    doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Industry Returns · '+str(minutes)+'-minute presentation</title><style>'+STYLE+'</style></head><body><div id="progress" class="progress"></div>'+''.join(sections)+'<nav class="toolbar" aria-label="Slide controls"><button id="prev">Previous</button><span id="counter" aria-live="polite"></span><button id="next">Next</button><button id="toggle" aria-pressed="false">Presenter notes (N)</button><a href="index.html">Research blog</a><span>Arrow keys to navigate</span></nav><aside id="notes" class="notes"><h2>Presenter notes</h2><p id="timing"></p><p id="notes-body"></p></aside><script>'+js+'</script></body></html>'
-    (ROOT/'docs'/f'slides-{minutes}.html').write_text(doc)
-    # A local launcher keeps a single authoritative copy of each deck.
-    (ROOT/'presentations'/f'{minutes}-minute.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../docs/slides-{minutes}.html"><title>{minutes}-minute presentation</title><a href="../docs/slides-{minutes}.html">Open {minutes}-minute presentation</a></html>')
-    roles='Recording: Arya (slides 1–4 and 8), Mridul (5–7 and 9–10), Ayush (11–16).\n' if minutes==20 else ''
-    (ROOT/'presentations'/f'speaker-notes-{minutes}.txt').write_text(f'{BYLINE}\n{minutes}-MINUTE PRESENTATION\n{roles}\nRead only the READ ALOUD paragraphs during the recording. Preparation notes explain terms and likely questions. Pause to point at figures; rehearse to the target times rather than padding or rushing. Full references: docs/index.html.\n\n'+'\n\n'.join(notes))
-build(slides,20)
-from live_slides import build_live_deck
-build_live_deck()
-print('Built the 16-slide / 20-minute recording deck and two-slide / 3-minute live deck.')
+SUMMARY=json.loads((ROOT/'results/summary.json').read_text())
+RMSE=SUMMARY['mean_industry_rmse']; R2=SUMMARY['mean_adjusted_r2']
+GRS={r['model']:r for r in rows('grs')}
+GAINS={r['industry']:r for r in rows('loss_comparisons') if r['comparison']=='FF3'}
+COEF={(r['industry'],r['term']):float(r['estimate']) for r in rows('coefficients') if r['model']=='FF5'}
+PERIOD={(r['period'],r['model']):float(r['pooled_rmse']) for r in rows('period_sensitivity')}
+GAIN=100*(1-RMSE['FF5']/RMSE['FF3'])
+slides=[]
+DATA_SOURCE='Kenneth French Data Library. 2000–2025 sample; September 2026 source vintage.'
+
+
+def add(title,subtitle,content,seconds,notes,next_topic,source,section='Study',style=''):
+    i=len(slides)+1
+    speaker='Mridul' if i<=5 else 'Arya' if i<=10 else 'Ayush'
+    slides.append(dict(title=title,subtitle=subtitle,content=content,seconds=seconds,
+                       notes=notes,next=next_topic,source=source,section=section,
+                       speaker=speaker,style=style,footer=DATA_SOURCE))
+
+
+add('Do extra factors explain industry returns?',
+    'Beyond Beta · Regression Analysis · Challenge 10',
+    bullets('Compare a market-only model with models that add more stock-return patterns.',
+            'Ask how well each model explains changes in industry returns over time.')+
+    flow(box('Question','What helps?','Market alone or extra factors?'),
+         box('Method','Compare fairly','Same industries and months'),
+         box('Evidence','Check later data','Explanation and forecasting')),
+    40,[
+        'Introduce our team and the question: do extra factors help explain industry returns?',
+        'A return is an investment gain or loss. A factor is a return pattern shared by many stocks.',
+        'Point to the three steps. We will first explain the models, then show how we compared them, then discuss the evidence.'
+    ],'Start with the data we are trying to explain.','docs/index.html#question','Question',style='cover')
+
+add('Our data: ten industries, 312 months',
+    'One monthly return for each industry portfolio, January 2000–December 2025',
+    columns(bullets('A portfolio is a group of stocks; larger companies receive more weight.',
+                    'Use all ten industries, including technology, energy, and utilities.',
+                    'Outcome: industry return minus the risk-free return.'),
+            box('One real observation','January 2000: nondurables','Industry return: −4.72%<br>Risk-free return: 0.41%')+
+            '<div class="formula">−4.72 − 0.41 = <strong>−5.13</strong><span class="equation-label">Excess return, in percentage points</span></div>'),
+    80,[
+        'Each industry is a group of companies, not one stock. Larger companies have more weight in that group.',
+        'We have 26 complete years, or 312 months, for each of ten industries. Each industry gets its own regression.',
+        'The risk-free return here comes from a short-term Treasury bill. Subtract it so we measure the return beyond that baseline.',
+        'Walk through the example on the right. A stored value of two means two percent. We keep that scale in every calculation.'
+    ],'The simplest model uses the overall market.','data/processed/monthly.csv; data/raw/manifest.json','Data')
+
+add('CAPM starts with the market',
+    'CAPM = Capital Asset Pricing Model',
+    '<div class="formula">Industry excess return = α + β × market excess return + error</div>'+
+    columns(bullets('<strong>β, beta:</strong> how strongly the industry moves with the market.',
+                    '<strong>α, alpha:</strong> the baseline left after accounting for the market.',
+                    'Fit the line by minimizing squared errors.'),
+            box('How to read a slope','If beta is 1.2','A 1-percentage-point market move is associated with a 1.2-point industry move.')+
+            '<p class="small">Illustration only. Alpha and the unexplained error also affect the return.</p>'),
+    75,[
+        'CAPM stands for Capital Asset Pricing Model. Our fitted version has one factor: the market return above the risk-free rate.',
+        'Point to beta and use the one-point example. It describes an association, not a guaranteed return.',
+        'Alpha is the fitted return when the factor is zero. The error is the part the line does not explain.',
+        'Ordinary least squares chooses alpha and beta to make squared errors as small as possible.'
+    ],'FF3 adds two patterns that the market alone may miss.','src/analyze.py; docs/index.html#methods','Models')
+
+add('FF3 adds size and value',
+    'FF3 = Fama–French three-factor model: market + size + value',
+    columns(spread('Size','SMB: Small Minus Big','Smaller<br>companies','Larger<br>companies','Compare the returns of the two groups.'),
+            spread('Value','HML: High Minus Low','High book-to-<br>market stocks','Low book-to-<br>market stocks','Book-to-market compares accounting equity with stock-market value.'))+
+    bullets('Both inputs are return differences, not raw company measures.'),
+    85,[
+        'Fama and French developed this three-factor model. It keeps the market and adds size and value.',
+        'SMB means small minus big: the return on smaller-company portfolios minus the return on larger-company portfolios.',
+        'HML compares high and low book-to-market portfolios. The high side is commonly called value; the low side is called growth.',
+        'Point to the minus signs. These inputs are monthly return differences, not company accounting numbers.'
+    ],'FF5 adds profitability and investment.','Fama and French (1993), doi:10.1016/0304-405X(93)90023-5','Models')
+
+add('FF5 adds profitability and investment',
+    'FF5 = Fama–French five-factor model',
+    columns(spread('Profitability','RMW: Robust Minus Weak','Stronger operating<br>profitability','Weaker operating<br>profitability','Do returns move with the profitability spread?'),
+            spread('Investment','CMA: Conservative Minus Aggressive','Lower growth<br>in company assets','Higher growth<br>in company assets','Investment here means growth in company assets.'))+
+    bullets('Estimate a separate slope for each of the five factors.'),
+    85,[
+        'FF5 keeps the three familiar types of factors and adds two more.',
+        'RMW compares companies with stronger and weaker operating profitability.',
+        'CMA compares companies with lower and higher growth in assets. It does not mean how much money an investor puts into stocks.',
+        'Both are portfolio-return differences. The model asks whether an industry moves with these patterns after allowing for the other factors.'
+    ],'Arya will show how we prepared the data and compared the models.','Fama and French (2015), doi:10.1016/j.jfineco.2014.10.010','Models')
+
+add('Prepare one consistent monthly dataset',
+    'The same observations support every main comparison',
+    flow(box('1','Select','Monthly, value-weighted tables'),box('2','Align','Match dates and percentage-point units'),box('3','Verify','No missing months; source hashes match'))+
+    bullets('Keep genuine extreme returns in the main analysis.',
+            'Published FF3 and FF5 use different size-factor definitions.',
+            'Also compare FF5 with <strong>FF3_common</strong>, using identical first-three factors.'),
+    75,[
+        'We select the correct monthly table, match the dates, and check the units before fitting anything.',
+        'There are no missing observations in our chosen sample. We do not fill in data or remove market-crash months.',
+        'The factor files are not identical. To isolate the two extra factors, FF3_common uses the market, size, and value columns from the FF5 file.',
+        'The stored source checksums ensure another run uses the same archived inputs.'
+    ],'Next, separate learning from earlier data and evaluating a later month.','data/raw/manifest.json; results/summary.json','Comparison')
+
+add('Two questions require different information',
+    'Coefficients always use earlier outcomes; the factor date changes',
+    '<div class="timeline"><div>Fit on 2000–2014<small>Start with 180 months</small></div><div>Evaluate 2015–2025<small>Update one month at a time</small></div></div>'+
+    '<div class="lane"><strong>Explain January</strong><span>Earlier coefficients<br>+ January factors</span><b>→</b><span>January return<small>Factors are known after the month unfolds</small></span></div>'+
+    '<div class="lane"><strong>Forecast January</strong><span>Earlier coefficients<br>+ December factors</span><b>→</b><span>January return<small>A separately fitted lagged-factor regression</small></span></div>',
+    110,[
+        'For January 2015, learn from outcomes through December 2014. Add each completed month before evaluating the next one.',
+        'Follow the top lane: January factors help explain January after those factors become known. This is not a start-of-January forecast.',
+        'Follow the bottom lane: the forecast uses December factors. We fit that lagged relationship separately.',
+        'Compare the forecast with a simple alternative: predict the industry’s average return observed so far. Never use future outcomes in either fit.'
+    ],'We need a clear way to measure fit, error, and uncertainty.','results/predictions.csv; src/analyze.py','Comparison')
+
+add('Judge fit, error size, and uncertainty',
+    'A better-looking fit is only one part of the evidence',
+    '<div class="measure"><strong>Adjusted R²</strong><span>How much return variation is explained?<br>Allows for the number of predictors.</span></div>'+
+    '<div class="measure"><strong>RMSE</strong><span>Root mean squared error: square errors, average, then take the square root. Lower is better.</span></div>'+
+    '<div class="measure"><strong>Uncertainty</strong><span>Allow for related monthly errors; resample blocks of months when comparing models.</span></div>'+
+    '<p class="small">RMSE is in monthly percentage points. We compare the same industries over the same months.</p>',
+    80,[
+        'Adjusted R-squared measures fitted explanation while allowing for extra predictors.',
+        'RMSE means root mean squared error. It summarizes error size and gives large misses more weight.',
+        'Financial errors can vary in size and be related across months. Our coefficient uncertainty calculation allows for those features.',
+        'For model comparisons, we resample consecutive groups of months, called a block bootstrap. An improvement interval containing zero does not rule out no improvement.'
+    ],'First look at explanation using the full sample.','results/in_sample.csv; results/out_of_sample.csv; results/loss_comparisons.csv','Measures')
+
+add('Extra factors improve average fitted explanation',
+    'Full sample, 2000–2025; equal average across ten industries',
+    columns(bars(['CAPM','FF3','FF5'],[R2[m] for m in ['CAPM','FF3','FF5']],'Mean adjusted R²',maximum=1),
+            bullets('Higher bars mean more month-to-month variation is explained.',
+                    f"Market beta differs: durables <strong>{COEF['Durbl','Mkt-RF']:.3f}</strong>, utilities <strong>{COEF['Utils','Mkt-RF']:.3f}</strong>.",
+                    'This fitted comparison does not establish future accuracy.'),'wide'),
+    75,[
+        'Read the three bars from top to bottom. Average adjusted R-squared rises as factors are added.',
+        'Each industry still has its own regression. Durables moves more strongly with the market than utilities in these estimates.',
+        'These are full-sample fits. We now move to later observations whose outcomes were not used to estimate their coefficients.'
+    ],'How large is the improvement on later months?','results/summary.json; results/coefficients.csv','Results')
+
+add('The gain beyond FF3 is small and uneven',
+    '2015–2025 evaluation using the target month’s known factors',
+    columns(bars(['CAPM','FF3','FF5'],[RMSE[m] for m in ['CAPM','FF3','FF5']],'Mean industry RMSE (percentage points)',maximum=4.5),
+            '<div class="big">'+f'{GAIN:.1f}%</div><p class="small">lower mean RMSE for FF5 versus FF3</p>'+bullets(
+                f'Nondurables: {float(GAINS["NoDur"]["rmse_reduction_pct"]):.1f}% lower error.',
+                f'Energy: {abs(float(GAINS["Enrgy"]["rmse_reduction_pct"])):.1f}% higher error.',
+                'Eight of ten improvement intervals include zero.'),'wide'),
+    90,[
+        'The bars average ten industry RMSEs. Going from FF3 to FF5 lowers that average by about one and a half percent.',
+        'This is a relative error reduction, not a one-and-a-half-point increase in investment returns.',
+        'Point to nondurables and energy: the extra factors do not help every industry.',
+        'Eight intervals include zero, so the point estimates alone are not strong evidence of a broad improvement.'
+    ],'Ayush will show what happens when we actually try to forecast.','results/out_of_sample.csv; results/loss_comparisons.csv','Results')
+
+add('The lagged forecast loses to a simple average',
+    '2015–2025; only previous-month factors enter the forecast',
+    columns(bars(['Past mean','Lagged FF5'],[RMSE['mean'],RMSE['Lagged_FF5']],'Mean industry RMSE (percentage points)',maximum=7,colors=['#177780','#9a3847']),
+            bullets('<strong>All ten industries:</strong> lagged FF5 has larger errors.',
+                    'Baseline: the industry’s average return observed so far.',
+                    'This finding concerns one lagged specification.'),'wide'),
+    75,[
+        'The lower bar is the model using the previous month’s factors. It has a larger average error than the historical mean.',
+        'The same loss happens in all ten industries, not just in the average.',
+        'The earlier explanatory gain used information from the month being explained. That information is unavailable at the start of the month.',
+        'We are not claiming that all financial forecasting is impossible. This particular lagged model fails to beat a simple baseline.'
+    ],'Do the relationships themselves stay stable over time?','results/out_of_sample.csv; results/predictions.csv','Results')
+
+add('One full-period slope can hide change',
+    'Rolling five-year estimates show how market exposure evolves',
+    columns('<img class="figure" src="assets/rolling.png" alt="Four industries’ rolling FF5 market betas with pointwise uncertainty intervals">',
+            bullets('Each estimate uses the latest <strong>60 months</strong>.',
+                    'A January 2013 split test rejects unchanged coefficients in <strong>8 of 10</strong> industries.',
+                    'The chosen split does not locate the true date of a change.'),'wide'),
+    70,[
+        'Point to one line. It is the market slope re-estimated over a moving five-year window. The shaded area shows uncertainty.',
+        'Nearby points share most of their data, so they are not independent confirmations.',
+        'The split test checks the intercept and all slopes together. Rejection does not mean every market beta changed.',
+        'The practical issue is that one estimate over twenty-six years may average different relationships.'
+    ],'Next, check the average return left unexplained by the factors.','results/rolling.csv; results/stability.csv','Reliability')
+
+alpha_table='<table class="compact-table"><thead><tr><th>Model</th><th>Mean |alpha|<br>pp/month</th><th>GRS p-value</th></tr></thead><tbody>'+''.join(f'<tr><td>{m}</td><td>{float(GRS[m]["mean_abs_alpha_pp"]):.3f}</td><td>{float(GRS[m]["p"]):.4f}</td></tr>' for m in ['CAPM','FF3','FF5'])+'</tbody></table>'
+add('Do all ten alphas equal zero?',
+    'GRS = Gibbons–Ross–Shanken joint-intercept test',
+    columns(alpha_table+'<p class="small">Mean |alpha| averages magnitudes so positive and negative alphas do not cancel.</p>',
+            bullets('FF3 narrowly rejects joint zero alphas at an unadjusted 5% threshold.',
+                    'CAPM and FF5 do not reject; that does not prove zero alphas.',
+                    'Classical GRS assumes stable coefficients and independent errors with constant covariance.'),'wide'),
+    75,[
+        'Recall that alpha is the return component left after the fitted factor contribution. GRS asks whether all ten alphas can be zero together.',
+        'Mean absolute alpha falls as factors are added. The p-values give a less clear ranking: FF3 is just below five percent.',
+        'A p-value describes how unusual the test result would be under zero alphas and the test assumptions. It is not the chance the model is correct.',
+        'GRS also assumes normally distributed errors. Our dependence and stability checks make this supplementary evidence. No individual FF5 alpha passes the separate multiple-testing correction.'
+    ],'Check whether a few analysis choices change the story.','results/grs.csv; results/coefficients.csv; doi:10.2307/1913625','Reliability')
+
+add('Stress tests keep the conclusion cautious',
+    'Small gains are sensitive to the period and uncertainty calculation',
+    columns(box('Pooled RMSE: FF3 to FF5','2015–2019',f'{PERIOD["2015–2019","FF3"]:.3f} → {PERIOD["2015–2019","FF5"]:.3f}')+
+            '<div style="height:18px"></div>'+box('Pooled RMSE: FF3 to FF5','2020–2025',f'{PERIOD["2020–2025","FF3"]:.3f} → {PERIOD["2020–2025","FF5"]:.3f}'),
+            bullets('The later period shows almost no pooled error reduction.',
+                    'With six-month blocks, the two positive improvement intervals also include zero.',
+                    'Removing influential months changes alpha estimates; we report coefficient changes only.')),
+    65,[
+        'Point to the two periods. The later gap is much smaller. These are pooled RMSEs, calculated from all industry-month errors together.',
+        'With six-month blocks, those two improvement intervals also include zero. The evidence depends on that choice.',
+        'We also checked observations with strong influence on the fit. Removing them changes estimates, but selected gaps make the original uncertainty calculation unsuitable.',
+        'We keep all genuine returns in the main analysis.'
+    ],'Here is how AI and verification contributed to the work.','results/period_sensitivity.csv; results/bootstrap_sensitivity.csv; results/sensitivity.csv','Reliability')
+
+add('AI helped build; checks drove corrections',
+    'All three team members contributed to coding with Codex assistance',
+    flow(box('Draft','Generate','Parsing, code, figures, text'),box('Run','Check','Source data and independent calculations'),box('Revise','Correct','Factor definitions and inference'))+
+    bullets('A failed check exposed differences between the factor files.',
+            'Independent calculations verified coefficients and prediction errors.',
+            'Team checks traced source arithmetic, Energy RMSE, and training dates.'),
+    60,[
+        'Codex helped with code, figures, and text. We tested the outputs instead of treating them as automatically correct.',
+        'When an assumption that the factor files matched failed, we investigated and added the controlled comparison.',
+        'Arya traced an excess return to source data, Mridul recalculated Energy RMSE, and Ayush checked the training cutoffs. Automated checks also reconstruct estimates and predictions.',
+        'Those checks support implementation accuracy. We remain responsible for understanding and interpreting the work.'
+    ],'Finish with the limits and the next question worth testing.','docs/index.html#ai; tests/test_analysis.py','Process')
+
+add('What this study leaves open',
+    'Use the findings within the setting we actually tested',
+    columns(bullets('US industry portfolios may behave differently from individual stocks or other markets.',
+                    'Revised historical data do not recreate what investors knew at every past date.',
+                    'Observed associations do not establish cause and effect.'),
+            box('Next experiment','Compare updating rules','Use a separate validation period to compare rolling and expanding fits.')+
+            '<div style="height:18px"></div>'+box('Full evidence','Research blog','Methods, data, code, results, and references')),
+    60,[
+        'Our findings apply to these ten US industry portfolios and this period.',
+        'We use revised historical data, and the lagged exercise assumes factors are available immediately. A real trading study would need publication dates.',
+        'The regressions describe associations. We did not run an experiment that identifies causal effects.',
+        'A useful next study would compare how often and over which window the coefficients are updated, using a separate validation period. The blog contains the full evidence.'
+    ],'End the recording.','docs/index.html#conclusion','Limits')
+
+if __name__=='__main__':
+    render(slides,20)
+    from live_slides import build_live_deck
+    build_live_deck()
+    print('Built 16 teaching slides and two live slides, with short speaking cues.')

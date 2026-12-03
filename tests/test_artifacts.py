@@ -55,6 +55,9 @@ class ArtifactChecks(unittest.TestCase):
             durations = [int(n) for n in re.findall(r'\((\d+) seconds\)', notes)]
             self.assertEqual(len(durations), count)
             self.assertEqual(sum(durations), minutes*60)
+            if minutes == 20:
+                presenters = re.findall(r'^PRESENTER: (.+)$', notes, re.MULTILINE)
+                self.assertEqual(presenters, ['Mridul']*5 + ['Arya']*5 + ['Ayush']*6)
         self.assertFalse((ROOT/'docs/slides-5.html').exists())
         self.assertFalse((ROOT/'presentations/5-minute.html').exists())
 

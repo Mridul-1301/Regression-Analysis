@@ -1,30 +1,24 @@
-Beyond Beta, Team 14     Arya Desai, Ayush Mehrotra, Mridul Iyer
-THREE-MINUTE LIVE PRESENTATION
-Read the timed paragraphs; the sources below are preparation material, not part of the talk. Choose speaker handoffs before rehearsing.
+Team 14 · Arya Desai, Ayush Mehrotra, Mridul Iyer
+3-MINUTE PRESENTATION
+
+Short cues, not a word-for-word script. Point to the diagrams and explain one bullet at a time. Rehearse to the target timings; avoid filling pauses by repeating earlier points. Sources are preparation material.
 
 SLIDE 1: Do extra factors explain industry returns?
+PRESENTER: Team 14
 TIME: 00:00–01:30 (90 seconds)
 
-00:00–00:30 — Question and motivation. We are Team 14, Beyond Beta. We asked whether extra financial factors help explain how industry returns vary over time. A factor summarizes a broad stock-market pattern. Different industries may respond differently to those patterns. We wanted to know whether a more complicated model improves the explanation enough to justify its extra inputs.
+- First 30 seconds: We are Team 14. We ask whether extra stock-market patterns help explain how industry returns change over time. More inputs should earn their place in the model.
+- Next 60 seconds: Point to the three model rows. CAPM uses the market. The Fama–French models add size and value, then profitability and investment. We use ten industries and 312 months.
+- Follow the arrow: coefficients use earlier data, but the evaluation uses the target month’s actual factors. That helps explain a completed month. It cannot forecast that month in advance.
+NEXT: Show the size of the gain and the forecasting check.
+SOURCE (not spoken): results/summary.json; docs/index.html#methods
 
-00:30–01:30 — Data and modeling choice. We use ten US industry portfolios from the Kenneth French Data Library, covering 312 months from 2000 through 2025. We model each industry return minus the risk-free return. The Capital Asset Pricing Model, or CAPM, uses the market alone. The Fama–French three-factor model, FF3, adds size and value. FF5 also adds profitability and investment. Our key choice is to evaluate later months using coefficients estimated from earlier months. We begin with 2000 through 2014 and evaluate 2015 through 2025. However, the calculation uses the target month’s actual factors. It therefore measures explanation after those factors become known. We run a separate experiment with previous-month factors to study forecasting.
-
-SLIDE 2: FF5’s extra factors bring a modest gain
+SLIDE 2: The extra gain beyond FF3 is modest
+PRESENTER: Team 14
 TIME: 01:30–03:00 (90 seconds)
 
-01:30–03:00 — Result and interpretation. The bars average the ten industries’ root mean squared errors, or RMSEs. This measures error size and gives larger errors more weight. Lower is better. CAPM averages 3.654 percentage points, FF3 3.460, and FF5 3.406. Moving from FF3 to FF5 lowers the average error by about 1.5 percent. The benefit differs across industries: nondurables improves by 6.9 percent, while energy gets 1.8 percent worse. We checked uncertainty by resampling groups of consecutive months. Eight of ten improvement intervals include zero, and changing the group length makes even the two positive results uncertain. So the average improvement beyond FF3 is small, and the evidence varies by industry. In the separate forecasting experiment, lagged FF5 loses to the historical mean in all ten industries. Our main lesson is that factors help explain returns, but the 1.5 percent gain uses same-month information. It does not establish better advance forecasts.
-
-Rehearse with a timer, including speaker handoffs. Allocations do not guarantee spoken duration.
-
-SOURCES AND TECHNICAL NOTES
-Data: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html. Archived September 2026 vintage; not a point-in-time investment backtest.
-
-Models: Fama and French (1993), https://doi.org/10.1016/0304-405X(93)90023-5; Fama and French (2015), https://doi.org/10.1016/j.jfineco.2014.10.010. FF3 and FF5 use different SMB definitions. The full study includes FF3_common to isolate the extra factors.
-
-Chart: results/out_of_sample.csv, mean of ten industry RMSEs per model. This is not pooled RMSE. Labels use three decimals; relative changes use unrounded values.
-
-Intervals and industry examples: results/loss_comparisons.csv. Intervals concern paired mean squared-error differences, not the mean RMSE plotted here. Main bootstrap uses 12-month blocks, 2,000 replications, seed 2026. Intervals are pointwise and unadjusted across industries.
-
-Block sensitivity: results/bootstrap_sensitivity.csv. All ten industries, 6/12/24-month blocks, 10,000 replications, seed 2026. Nondurables and shops both include zero with six-month blocks.
-
-AI assistance and team checks: docs/index.html#ai. Full analysis, stability results, limitations, and references: docs/index.html.
+- Final 90 seconds: RMSE means root mean squared error. It measures error size; lower is better. Read the bars: 3.654, 3.460, and 3.406 percentage points.
+- The FF3-to-FF5 step is only about 1.5% lower error. Nondurables improves, but energy gets worse. Eight of ten improvement intervals include zero, so the evidence is uncertain.
+- Point to the final line: the separate forecast uses previous-month factors and loses to the historical mean in every industry. Extra factors add some explanation here, but this result does not establish better advance forecasts.
+NEXT: End the talk.
+SOURCE (not spoken): results/out_of_sample.csv; results/loss_comparisons.csv; results/bootstrap_sensitivity.csv

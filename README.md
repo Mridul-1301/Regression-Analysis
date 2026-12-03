@@ -16,7 +16,7 @@ Extract the complete ZIP before opening any files. Reading the report and slides
 - **AI disclosure and team verification:** [the blog’s AI integration section](docs/index.html#ai).
 - **Decisions and verification:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md).
 
-The 20-minute notes contain a spoken script and separate preparation notes explaining terms, chart reading, and likely questions. Read only the spoken section during the timed recording. The three-minute notes follow the required 30/60/90-second structure.
+Both decks use short bullets, explanatory diagrams, and charts. The 20-minute notes contain a few plain-language speaking cues per slide, with one transition and source references. Explain the visuals in your own words; the cues are not a word-for-word 20-minute script. CAPM, FF3, and FF5 are introduced in order before the comparisons. The three-minute cues follow the required 30/60/90-second structure.
 
 Both HTML decks work offline, use arrow keys for navigation, and support N to toggle presenter notes. The three-minute deck also has a Print / Save PDF button. The HTML and notes are generated from the Python source; the PDF is a submission export, not a separate presentation.
 
@@ -77,7 +77,7 @@ This creates `Beyond_Beta_Team14_TA_Draft.zip` in the parent directory from the 
 | `data/processed/` | Aligned monthly data in percentage points |
 | `src/analyze.py` | Parsing, regressions, uncertainty, evaluation, sensitivity checks, figures |
 | `src/build_report.py` | Research-blog generation and published result copies |
-| `src/build_slides.py`, `src/live_slides.py` | Recording and live HTML decks with timed notes |
+| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | Recording and live decks, shared diagrams/layout, and short timed cues |
 | `src/export_slides_pdf.py` | Browser export of the live HTML deck |
 | `src/package_review.py` | Clean TA-review ZIP creation |
 | `results/` | Estimates, predictions, diagnostics, sensitivity results, environment summary |
@@ -98,7 +98,7 @@ The professor's announcement requires a 20-minute recording and a GitHub-hosted 
 
 For the live talk, allocate 30 seconds to the question and motivation, 60 seconds to the data and one modeling choice, and 90 seconds to one result. Rehearse with a timer, including any speaker handoffs. The notes provide target allocations, not guaranteed spoken durations.
 
-Recording roles: Arya covers slides 1–4 and 8; Mridul covers slides 5–7 and 9–10; Ayush covers slides 11–16. Confirm contributions and rehearse the substantive explanations before recording. Where possible, request early TA feedback on the blog. A ZIP is a supplementary feedback package, not a substitute for the recording, slides, or public blog link.
+Recording roles: **Mridul covers slides 1–5 (6:05), Arya covers slides 6–10 (7:10), and Ayush covers slides 11–16 (6:45).** The notes include one handoff between each speaker’s block. Confirm contributions and rehearse the substantive explanations before recording. Where possible, request early TA feedback on the blog. A ZIP is a supplementary feedback package, not a substitute for the recording, slides, or public blog link.
 
 ## Publish the blog
 
