@@ -68,5 +68,16 @@
     "FF5": 3.406444155380991,
     "Lagged_FF5": 5.90941039579848,
     "mean": 5.742004695059814
+  },
+  "bootstrap_sensitivity": {
+    "block_lengths": [
+      6,
+      12,
+      24
+    ],
+    "replications": 10000,
+    "seed": 2026,
+    "comparison": "FF5 versus published FF3",
+    "industries": "all ten"
   }
 }
