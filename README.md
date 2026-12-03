@@ -6,19 +6,19 @@ A reproducible study for [Data Challenge 10](https://regression-data-challenges.
 
 ## Start here
 
-Extract the complete ZIP before opening any files. Reading the report and slides requires only a browser; Python is needed to regenerate the analysis.
+Extract the complete ZIP before opening any files. The report and HTML slides open in a browser. The shareable PowerPoint files open in PowerPoint or another compatible presentation app. Python is needed to regenerate the analysis.
 
 - **Research blog:** [docs/index.html](docs/index.html).
-- **20-minute recording deck:** [presentations/20-minute.html](presentations/20-minute.html), 16 slides.
-- **Three-minute live deck:** [presentations/3-minute.html](presentations/3-minute.html), exactly two slides.
+- **20-minute PowerPoint:** [Team_14_Twenty_Minute_Presentation.pptx](presentations/Team_14_Twenty_Minute_Presentation.pptx), 16 slides. [HTML version](presentations/20-minute.html).
+- **Three-minute PowerPoint:** [Team_14_Three_Minute_Presentation.pptx](presentations/Team_14_Three_Minute_Presentation.pptx), exactly two slides. [HTML version](presentations/3-minute.html).
 - **Canvas slide attachment:** [Team_14_Three_Minute_Presentation.pdf](presentations/Team_14_Three_Minute_Presentation.pdf), two pages exported from the live HTML deck.
-- **Rehearsal notes:** [20-minute notes](presentations/speaker-notes-20.txt) and [three-minute notes](presentations/speaker-notes-3.txt).
+- **Full timestamped speaker scripts:** [20-minute notes](presentations/speaker-notes-20.txt) and [three-minute notes](presentations/speaker-notes-3.txt).
 - **AI disclosure and team verification:** [the blog’s AI integration section](docs/index.html#ai).
 - **Decisions and verification:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md).
 
-Both decks use short bullets, explanatory diagrams, and charts. The 20-minute notes contain a few plain-language speaking cues per slide, with one transition and source references. Explain the visuals in your own words; the cues are not a word-for-word 20-minute script. CAPM, FF3, and FF5 are introduced in order before the comparisons. The three-minute cues follow the required 30/60/90-second structure.
+Both decks use short bullets, explanatory diagrams, and charts. The separate `.txt` files provide full spoken scripts, elapsed-time ranges, and speaker handoffs. CAPM, FF3, and FF5 are introduced before the comparisons. The three-minute script follows the required 30/60/90-second structure. Rehearse with a timer: the allocations are targets, and speaking pace determines the actual duration.
 
-Both HTML decks work offline, use arrow keys for navigation, and support N to toggle presenter notes. The three-minute deck also has a Print / Save PDF button. The HTML and notes are generated from the Python source; the PDF is a submission export, not a separate presentation.
+The PowerPoints contain audience-facing slides only, with editable text, diagrams, tables, and charts. They have no presenter cues or scripts embedded. The HTML versions work offline, use arrow keys for navigation, and show the matching full script with N. Both formats derive from the same slide content and numerical outputs. The live PDF is a two-page export of the HTML version.
 
 ## Central findings
 
@@ -59,6 +59,15 @@ python src/export_slides_pdf.py
 
 If browser discovery fails, pass `--browser /path/to/chrome`. Alternatively open `docs/slides-3.html`, select Print / Save PDF, use the page size supplied by the document, enable background graphics, and disable browser headers/footers. Check that the export has exactly two pages. Browser/PDF metadata can vary between runs even when page content is identical.
 
+To rebuild both native PowerPoints after regenerating the HTML, install Node.js 20 or later and Chrome/Chromium, then run:
+
+```sh
+npm install
+npm run slides:pptx
+```
+
+These optional JavaScript dependencies are used only for PowerPoint export. The analysis, blog, HTML slides, and scripts retain their Python workflow. If Chrome is not found, set the `CHROME_PATH` environment variable to its executable. The exporter measures the canonical HTML layout and writes native PowerPoint objects. Comparison charts use the full-precision values embedded by the Python generator; rolling charts use `results/rolling.csv`. PowerPoint shows the rolling uncertainty limits as two light lines, while HTML uses shading between the same limits. Each chart includes editable data and a source reference in its embedded workbook. ZIP timestamps and Office metadata can vary between exports, so compare slide content and chart data rather than binary checksums.
+
 To serve the blog locally, run `python -m http.server 8000 --directory docs` and open [localhost:8000](http://localhost:8000). Direct file opening also works.
 
 The existing TA ZIP is a preserved review snapshot and is not updated by the normal reproduction commands. Only when a new package is wanted, regenerate and check the deliverables, then run:
@@ -67,7 +76,7 @@ The existing TA ZIP is a preserved review snapshot and is not updated by the nor
 python src/package_review.py
 ```
 
-This creates `Beyond_Beta_Team14_TA_Draft.zip` in the parent directory from the current files, including reviewed uncommitted edits. The ZIP has a short reviewer README and `requirements.txt`, plus the report, decks, PDF, data, analysis code, results, and tests. It omits internal Markdown documents, separate rehearsal notes, the assignment-page snapshot, the packaging script, environments, Git files, and caches. AI disclosure remains in the report, presenter notes remain embedded in the decks, and exact library versions remain in `results/summary.json`. The packager verifies every included source file and the generated reviewer README.
+This creates `Beyond_Beta_Team14_TA_Draft.zip` in the parent directory from the current files, including reviewed uncommitted edits. The ZIP has a short reviewer README and `requirements.txt`, plus the report, decks, PDF, data, analysis code, results, and tests. It omits internal Markdown documents, separate rehearsal notes, the assignment-page snapshot, the packaging script, environments, Git files, and caches. AI disclosure remains in the report, full scripts remain accessible in the HTML versions, and exact library versions remain in `results/summary.json`. The packager verifies every included source file and the generated reviewer README.
 
 ## Project files
 
@@ -77,12 +86,14 @@ This creates `Beyond_Beta_Team14_TA_Draft.zip` in the parent directory from the 
 | `data/processed/` | Aligned monthly data in percentage points |
 | `src/analyze.py` | Parsing, regressions, uncertainty, evaluation, sensitivity checks, figures |
 | `src/build_report.py` | Research-blog generation and published result copies |
-| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | Recording and live decks, shared diagrams/layout, and short timed cues |
+| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | Recording and live decks, shared diagrams/layout, and script generation |
+| `src/speaker_scripts.py` | Full spoken scripts with timed sections and result-driven numbers |
+| `src/export_powerpoint.cjs`, `package.json` | Optional native PowerPoint export and pinned JavaScript dependencies |
 | `src/export_slides_pdf.py` | Browser export of the live HTML deck |
 | `src/package_review.py` | Clean TA-review ZIP creation |
 | `results/` | Estimates, predictions, diagnostics, sensitivity results, environment summary |
 | `docs/` | Self-contained GitHub Pages site, slides, assets, and downloadable tables |
-| `presentations/` | Local deck launchers, rehearsal notes, and two-page PDF |
+| `presentations/` | Shareable PowerPoints, HTML launchers, timestamped scripts, and two-page PDF |
 | `tests/` | Independent numerical, provenance, timing, and generated-file checks |
 
 ## Submission requirements

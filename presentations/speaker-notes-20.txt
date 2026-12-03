@@ -1,178 +1,164 @@
 Team 14 · Arya Desai, Ayush Mehrotra, Mridul Iyer
 20-MINUTE PRESENTATION
 
-Short cues, not a word-for-word script. Point to the diagrams and explain one bullet at a time. Rehearse to the target timings; avoid filling pauses by repeating earlier points. Sources are preparation material.
+Full spoken script. Timestamps show target elapsed time from the beginning of the talk. Read the paragraphs, not the headings or timestamps. Allow short pauses for diagrams and speaker handoffs. Rehearse once with a timer; actual duration depends on speaking pace.
 
 SLIDE 1: Do extra factors explain industry returns?
 PRESENTER: Mridul
 TIME: 00:00–00:40 (40 seconds)
 
-- Introduce our team and the question: do extra factors help explain industry returns?
-- A return is an investment gain or loss. A factor is a return pattern shared by many stocks.
-- Point to the three steps. We will first explain the models, then show how we compared them, then discuss the evidence.
-NEXT: Start with the data we are trying to explain.
-SOURCE (not spoken): docs/index.html#question
+[00:00–00:40]
+Hello, we are Team 14: Mridul, Arya, and Ayush. Our project asks whether extra factors help explain industry returns. A return is an investment's gain or loss. A factor is a return pattern shared by many stocks. We compare a model using the overall market with models that include more of these patterns. I will explain the data and models. Arya will show our comparison, and Ayush will discuss forecasting and how reliable the results are.
 
 SLIDE 2: Our data: ten industries, 312 months
 PRESENTER: Mridul
 TIME: 00:40–02:00 (80 seconds)
 
-- Each industry is a group of companies, not one stock. Larger companies have more weight in that group.
-- We have 26 complete years, or 312 months, for each of ten industries. Each industry gets its own regression.
-- The risk-free return here comes from a short-term Treasury bill. Subtract it so we measure the return beyond that baseline.
-- Walk through the example on the right. A stored value of two means two percent. We keep that scale in every calculation.
-NEXT: The simplest model uses the overall market.
-SOURCE (not spoken): data/processed/monthly.csv; data/raw/manifest.json
+[00:40–01:20]
+Our data come from the Kenneth French Data Library. We use monthly returns for ten US industry portfolios from January 2000 through December 2025. That gives us 312 months for each industry. A portfolio is a group of stocks. These portfolios give larger companies more weight, so a large company affects its industry's return more than a small company. Examples include technology, energy, and utilities. We fit a separate regression for every industry.
+
+[01:20–02:00]
+The outcome is the industry's return above the risk-free return. Here, the risk-free measure comes from a short-term Treasury bill. The example on the right shows the calculation. In January 2000, nondurables returned minus 4.72 percent, while the risk-free return was 0.41 percent. Subtracting gives minus 5.13 percentage points. We use this same subtraction throughout the study. Now we need a model to explain why that outcome changes from month to month.
 
 SLIDE 3: CAPM starts with the market
 PRESENTER: Mridul
 TIME: 02:00–03:15 (75 seconds)
 
-- CAPM stands for Capital Asset Pricing Model. Our fitted version has one factor: the market return above the risk-free rate.
-- Point to beta and use the one-point example. It describes an association, not a guaranteed return.
-- Alpha is the fitted return when the factor is zero. The error is the part the line does not explain.
-- Ordinary least squares chooses alpha and beta to make squared errors as small as possible.
-NEXT: FF3 adds two patterns that the market alone may miss.
-SOURCE (not spoken): src/analyze.py; docs/index.html#methods
+[02:00–02:40]
+CAPM stands for Capital Asset Pricing Model. Our regression version starts with one factor: the market return above the risk-free return. In the equation, beta is the slope. It measures how strongly the industry tends to move with the market. For example, if beta is 1.2, a one-percentage-point increase in the market factor is associated with a 1.2-point increase in the industry's fitted return. This is an example of how to read the slope.
+
+[02:40–03:15]
+Alpha is the fitted return when the market factor is zero. The error is the part of an observed return that the fitted line does not explain. We estimate alpha and beta using ordinary least squares. This chooses the line that makes the squared errors as small as possible. Each industry gets its own line. CAPM gives us a simple starting point. The next model adds two patterns the market factor may miss.
 
 SLIDE 4: FF3 adds size and value
 PRESENTER: Mridul
 TIME: 03:15–04:40 (85 seconds)
 
-- Fama and French developed this three-factor model. It keeps the market and adds size and value.
-- SMB means small minus big: the return on smaller-company portfolios minus the return on larger-company portfolios.
-- HML compares high and low book-to-market portfolios. The high side is commonly called value; the low side is called growth.
-- Point to the minus signs. These inputs are monthly return differences, not company accounting numbers.
-NEXT: FF5 adds profitability and investment.
-SOURCE (not spoken): Fama and French (1993), doi:10.1016/0304-405X(93)90023-5
+[03:15–04:00]
+FF3 means the Fama–French three-factor model. It includes the market, size, and value. Start with size on the left. SMB stands for small minus big. It measures the return on portfolios of smaller companies minus the return on portfolios of larger companies. If SMB is positive in a month, the smaller-company side performed better. The industry's slope on SMB tells us how its return tends to move with that difference, after allowing for the other factors.
+
+[04:00–04:40]
+On the right, HML means high minus low. High and low refer to book-to-market: accounting equity compared with the company's stock-market value. The high side is commonly called value, and the low side is commonly called growth. HML is the difference between the returns of these groups. Both diagrams use a minus sign because the inputs are portfolio-return differences. We do not enter each company's size or accounting ratio directly into our industry regression. Next come profitability and investment.
 
 SLIDE 5: FF5 adds profitability and investment
 PRESENTER: Mridul
 TIME: 04:40–06:05 (85 seconds)
 
-- FF5 keeps the three familiar types of factors and adds two more.
-- RMW compares companies with stronger and weaker operating profitability.
-- CMA compares companies with lower and higher growth in assets. It does not mean how much money an investor puts into stocks.
-- Both are portfolio-return differences. The model asks whether an industry moves with these patterns after allowing for the other factors.
-NEXT: Arya will show how we prepared the data and compared the models.
-SOURCE (not spoken): Fama and French (2015), doi:10.1016/j.jfineco.2014.10.010
+[04:40–05:25]
+FF5 is the Fama–French five-factor model. It uses the same three types of patterns, then adds profitability and investment. RMW stands for robust minus weak. It compares returns for portfolios of companies with stronger and weaker operating profitability. A positive profitability factor means the stronger-profitability side performed better that month. Its regression slope measures how an industry moves with that pattern while allowing for the other factors in the model.
+
+[05:25–06:05]
+CMA stands for conservative minus aggressive. Here, investment means growth in a company's assets. It compares companies with lower asset growth against companies with higher asset growth. It does not refer to the amount an investor puts into a brokerage account. We estimate a separate slope for each of the five factors. Adding factors gives the model more ways to explain returns, but we still need to check whether that extra complexity helps. Arya will now show how we made the comparison.
 
 SLIDE 6: Prepare one consistent monthly dataset
 PRESENTER: Arya
 TIME: 06:05–07:20 (75 seconds)
 
-- We select the correct monthly table, match the dates, and check the units before fitting anything.
-- There are no missing observations in our chosen sample. We do not fill in data or remove market-crash months.
-- The factor files are not identical. To isolate the two extra factors, FF3_common uses the market, size, and value columns from the FF5 file.
-- The stored source checksums ensure another run uses the same archived inputs.
-NEXT: Next, separate learning from earlier data and evaluating a later month.
-SOURCE (not spoken): data/raw/manifest.json; results/summary.json
+[06:05–06:45]
+Thanks, Mridul. Before comparing the models, we prepared one consistent monthly dataset. We selected the monthly, value-weighted industry table, matched the dates with the factor files, and kept all returns in percentage-point units. Our chosen sample has no missing observations. We kept genuine extreme returns, including market-crash months. We also saved the original files and their checksums. A checksum acts like a file fingerprint, so the analysis can detect an unexpected change to its inputs.
+
+[06:45–07:20]
+One detail matters for a fair comparison. The published three-factor and five-factor files use different definitions of the size factor. Moving between them therefore changes more than just the number of predictors. We also fitted a version called FF3 common. It takes market, size, and value directly from the five-factor file. Comparing that version with FF5 holds those three inputs fixed and isolates the two additions. Next, we need to decide which information each evaluation may use.
 
 SLIDE 7: Two questions require different information
 PRESENTER: Arya
 TIME: 07:20–09:10 (110 seconds)
 
-- For January 2015, learn from outcomes through December 2014. Add each completed month before evaluating the next one.
-- Follow the top lane: January factors help explain January after those factors become known. This is not a start-of-January forecast.
-- Follow the bottom lane: the forecast uses December factors. We fit that lagged relationship separately.
-- Compare the forecast with a simple alternative: predict the industry’s average return observed so far. Never use future outcomes in either fit.
-NEXT: We need a clear way to measure fit, error, and uncertainty.
-SOURCE (not spoken): results/predictions.csv; src/analyze.py
+[07:20–08:00]
+The timeline separates the initial fitting period from the later evaluation period. We start with 2000 through 2014. For January 2015, we estimate the coefficients using outcomes observed by December 2014. After January finishes, we add that completed month and repeat the process for February. We continue through December 2025. This is an expanding window: the training sample grows over time. The January outcome never enters the fit used to evaluate January. There are 132 evaluation months.
+
+[08:00–08:40]
+The top lane asks an explanation question. We combine those earlier coefficient estimates with January's actual factors to explain January's return. Those factors describe what happened during January, so they become known after the month unfolds. This tells us how useful the relationship is for explaining a later month's outcome. It cannot give someone a forecast at the beginning of January. Using earlier outcomes for training does not make current-month factors available in advance.
+
+[08:40–09:10]
+The bottom lane asks a forecasting question. It uses December's factors for January's return. We fit that relationship separately, pairing earlier returns with previous-month factors. We compare it with a simple forecast: the industry's average return observed so far. Both forecasts use only earlier outcomes. Keeping these two questions separate is essential when we interpret the results.
 
 SLIDE 8: Judge fit, error size, and uncertainty
 PRESENTER: Arya
 TIME: 09:10–10:30 (80 seconds)
 
-- Adjusted R-squared measures fitted explanation while allowing for extra predictors.
-- RMSE means root mean squared error. It summarizes error size and gives large misses more weight.
-- Financial errors can vary in size and be related across months. Our coefficient uncertainty calculation allows for those features.
-- For model comparisons, we resample consecutive groups of months, called a block bootstrap. An improvement interval containing zero does not rule out no improvement.
-NEXT: First look at explanation using the full sample.
-SOURCE (not spoken): results/in_sample.csv; results/out_of_sample.csv; results/loss_comparisons.csv
+[09:10–09:50]
+We use three kinds of evidence. First, adjusted R-squared measures how much variation the fitted regression explains, with an allowance for the number of predictors. Higher values mean better fitted explanation. Second, RMSE means root mean squared error. For every month, we take the difference between the model's value and the observed return. We square those differences, average them, and take the square root. Lower RMSE is better. Squaring gives large misses more weight.
+
+[09:50–10:30]
+Third, we measure uncertainty. Financial errors can vary in size and remain related across nearby months. Our coefficient uncertainty calculation allows for those features. For model comparisons, we resample consecutive groups of months, called a block bootstrap, rather than treating each month as unrelated. This gives an interval for the improvement. If that interval includes zero, the data do not clearly rule out no improvement. RMSE stays in percentage-point units, so the models share a comparable error scale.
 
 SLIDE 9: Extra factors improve average fitted explanation
 PRESENTER: Arya
 TIME: 10:30–11:45 (75 seconds)
 
-- Read the three bars from top to bottom. Average adjusted R-squared rises as factors are added.
-- Each industry still has its own regression. Durables moves more strongly with the market than utilities in these estimates.
-- These are full-sample fits. We now move to later observations whose outcomes were not used to estimate their coefficients.
-NEXT: How large is the improvement on later months?
-SOURCE (not spoken): results/summary.json; results/coefficients.csv
+[10:30–11:10]
+First, look at the fits using the full 2000 to 2025 sample. Reading the bars from top to bottom, mean adjusted R-squared rises from 0.585 for CAPM to 0.642 for FF3 and 0.665 for FF5. These are equal averages across the ten separate industry regressions. The market explains a substantial part of monthly variation. Size and value add explanatory value, and profitability and investment add more. The final step is smaller than the step from CAPM to FF3.
+
+[11:10–11:45]
+The industries also have different market slopes. In FF5, durables has an estimated beta of 1.520, compared with 0.595 for utilities. In this sample, durables moves more strongly with the market factor after allowing for the other factors. These are estimates of relationships, not guaranteed future returns. A model can fit existing data well and still perform poorly on later data. That is why our next comparison uses the later evaluation months.
 
 SLIDE 10: The gain beyond FF3 is small and uneven
 PRESENTER: Arya
 TIME: 11:45–13:15 (90 seconds)
 
-- The bars average ten industry RMSEs. Going from FF3 to FF5 lowers that average by about one and a half percent.
-- This is a relative error reduction, not a one-and-a-half-point increase in investment returns.
-- Point to nondurables and energy: the extra factors do not help every industry.
-- Eight intervals include zero, so the point estimates alone are not strong evidence of a broad improvement.
-NEXT: Ayush will show what happens when we actually try to forecast.
-SOURCE (not spoken): results/out_of_sample.csv; results/loss_comparisons.csv
+[11:45–12:30]
+These bars show mean industry RMSE over 2015 through 2025. CAPM is at 3.654 percentage points, FF3 at 3.460, and FF5 at 3.406. We first calculate RMSE for each industry, then average the ten values equally. Compared with FF3, FF5 lowers that average by about 1.5 percent. That is a relative reduction in error. It does not mean investment returns rise by 1.5 percentage points. This comparison still uses each target month's actual factors.
+
+[12:30–13:15]
+The average also hides differences between industries. For nondurables, FF5 lowers error by about 6.9 percent. For energy, it raises error by about 1.8 percent. So adding the two factors does not help every industry. We also compare the models' squared errors month by month. Eight of the ten improvement intervals include zero. That makes the evidence for a general improvement uncertain, even though the average error is lower. Ayush will now show what happens in the separate forecasting exercise.
 
 SLIDE 11: The lagged forecast loses to a simple average
 PRESENTER: Ayush
 TIME: 13:15–14:30 (75 seconds)
 
-- The lower bar is the model using the previous month’s factors. It has a larger average error than the historical mean.
-- The same loss happens in all ten industries, not just in the average.
-- The earlier explanatory gain used information from the month being explained. That information is unavailable at the start of the month.
-- We are not claiming that all financial forecasting is impossible. This particular lagged model fails to beat a simple baseline.
-NEXT: Do the relationships themselves stay stable over time?
-SOURCE (not spoken): results/out_of_sample.csv; results/predictions.csv
+[13:15–13:55]
+Thanks, Arya. This slide uses the previous month's factors to forecast the next month's return. The comparison is now with the historical mean: the industry's average return using only the months observed so far. The historical mean has a mean RMSE of 5.742 percentage points. The lagged five-factor model has a larger error of 5.909. The simple average therefore performs better. This is not only an average result. The lagged model loses in all ten industries.
+
+[13:55–14:30]
+That difference helps interpret the earlier result. Current-month factors can help explain a completed month, yet previous-month factors may not help forecast the next one. The 1.5 percent explanatory improvement therefore does not establish a forecasting improvement. We tested one specific lagged model, so we cannot conclude that every possible financial forecast fails. Our conclusion is narrower: this model does not beat a simple baseline. Next, we check whether the fitted relationships stay stable.
 
 SLIDE 12: One full-period slope can hide change
 PRESENTER: Ayush
 TIME: 14:30–15:40 (70 seconds)
 
-- Point to one line. It is the market slope re-estimated over a moving five-year window. The shaded area shows uncertainty.
-- Nearby points share most of their data, so they are not independent confirmations.
-- The split test checks the intercept and all slopes together. Rejection does not mean every market beta changed.
-- The practical issue is that one estimate over twenty-six years may average different relationships.
-NEXT: Next, check the average return left unexplained by the factors.
-SOURCE (not spoken): results/rolling.csv; results/stability.csv
+[14:30–15:05]
+These four panels show the market slope for different industries. Each estimate uses the most recent sixty months, which is five years. Moving forward one month drops the oldest observation and adds the newest. The central line shows the estimated slope, and the uncertainty limits show how precise it is. The movement reminds us that one coefficient fitted over the entire period can hide changes. Nearby estimates share most of their data, so they are closely related.
+
+[15:05–15:40]
+We also tested a fixed split at January 2013. That test asks whether the intercept and slopes can stay unchanged across the two parts of the sample. It rejects that statement in eight of ten industries after adjusting for multiple tests. This does not mean every individual market slope changed. It also does not identify the true date of a change, because we chose the split in advance. Another check looks at what the factors leave unexplained on average.
 
 SLIDE 13: Do all ten alphas equal zero?
 PRESENTER: Ayush
 TIME: 15:40–16:55 (75 seconds)
 
-- Recall that alpha is the return component left after the fitted factor contribution. GRS asks whether all ten alphas can be zero together.
-- Mean absolute alpha falls as factors are added. The p-values give a less clear ranking: FF3 is just below five percent.
-- A p-value describes how unusual the test result would be under zero alphas and the test assumptions. It is not the chance the model is correct.
-- GRS also assumes normally distributed errors. Our dependence and stability checks make this supplementary evidence. No individual FF5 alpha passes the separate multiple-testing correction.
-NEXT: Check whether a few analysis choices change the story.
-SOURCE (not spoken): results/grs.csv; results/coefficients.csv; doi:10.2307/1913625
+[15:40–16:20]
+The Gibbons–Ross–Shanken test, or GRS, asks whether all ten industry alphas can be zero together. Alpha is the fitted return remaining when the factors are zero. The middle column summarizes the sizes of the alphas. We use absolute values so positive and negative estimates do not cancel. That average falls from 0.196 to 0.176 to 0.167 percentage points per month. By this measure, the richer models leave less average return unexplained.
+
+[16:20–16:55]
+The p-values give a less clear comparison. FF3 is just below the usual five-percent threshold, while CAPM and FF5 are above it. These tests are not adjusted across models. A larger p-value does not prove a model better or prove its alphas are zero. Classical GRS also assumes stable coefficients and independent, normally distributed errors with constant covariance. Covariance describes how errors vary together across industries. Those strong assumptions make this a supplementary check.
 
 SLIDE 14: Stress tests keep the conclusion cautious
 PRESENTER: Ayush
 TIME: 16:55–18:00 (65 seconds)
 
-- Point to the two periods. The later gap is much smaller. These are pooled RMSEs, calculated from all industry-month errors together.
-- With six-month blocks, those two improvement intervals also include zero. The evidence depends on that choice.
-- We also checked observations with strong influence on the fit. Removing them changes estimates, but selected gaps make the original uncertainty calculation unsuitable.
-- We keep all genuine returns in the main analysis.
-NEXT: Here is how AI and verification contributed to the work.
-SOURCE (not spoken): results/period_sensitivity.csv; results/bootstrap_sensitivity.csv; results/sensitivity.csv
+[16:55–17:30]
+We also checked how sensitive the result is to our analysis choices. The two boxes divide the evaluation into earlier and later periods. Here, pooled RMSE combines all industry-month errors before taking the square root. It differs from averaging ten separate RMSEs. From 2015 to 2019, FF3 and FF5 have a visible gap. From 2020 to 2025, their errors are almost the same. The extra benefit is not equally strong throughout the evaluation period.
+
+[17:30–18:00]
+The uncertainty result also depends on block length. With six-month blocks, the two intervals that were positive in the main calculation also include zero. Finally, removing influential months changes alpha estimates. We report those changes without reusing the original uncertainty calculation, because selected removals leave gaps and alter the sample. All genuine returns remain in our main analysis. These checks keep the interpretation cautious.
 
 SLIDE 15: AI helped build; checks drove corrections
 PRESENTER: Ayush
 TIME: 18:00–19:00 (60 seconds)
 
-- Codex helped with code, figures, and text. We tested the outputs instead of treating them as automatically correct.
-- When an assumption that the factor files matched failed, we investigated and added the controlled comparison.
-- Arya traced an excess return to source data, Mridul recalculated Energy RMSE, and Ayush checked the training cutoffs. Automated checks also reconstruct estimates and predictions.
-- Those checks support implementation accuracy. We remain responsible for understanding and interpreting the work.
-NEXT: Finish with the limits and the next question worth testing.
-SOURCE (not spoken): docs/index.html#ai; tests/test_analysis.py
+[18:00–18:30]
+We used Codex to help draft parsing code, analysis, figures, and explanations. We then checked the outputs against the source data and independent calculations. One failed check showed that the published factor files were not identical. Investigating that failure led us to add the controlled three-factor comparison. This is an example of a check changing the analysis, rather than simply confirming that code runs.
+
+[18:30–19:00]
+Our team also checked specific parts: Arya traced an excess-return calculation to the original data, Mridul recalculated Energy RMSE, and Ayush checked the training dates. Automated tests reconstruct estimates and predictions. These checks support the implementation, but they do not make every interpretation automatically correct. We remain responsible for explaining the methods and limits. I will finish with what this study leaves open.
 
 SLIDE 16: What this study leaves open
 PRESENTER: Ayush
 TIME: 19:00–20:00 (60 seconds)
 
-- Our findings apply to these ten US industry portfolios and this period.
-- We use revised historical data, and the lagged exercise assumes factors are available immediately. A real trading study would need publication dates.
-- The regressions describe associations. We did not run an experiment that identifies causal effects.
-- A useful next study would compare how often and over which window the coefficients are updated, using a separate validation period. The blog contains the full evidence.
-NEXT: End the recording.
-SOURCE (not spoken): docs/index.html#conclusion
+[19:00–19:30]
+Our findings apply to these ten US industry portfolios over this period. Individual stocks or other countries could behave differently. We also use revised historical data. That does not recreate exactly what an investor knew at every past date. The lagged exercise assumes the previous month's factors are available immediately. A real trading study would need to track when each input was actually published.
+
+[19:30–20:00]
+These regressions describe associations, so they do not establish cause and effect. A useful next study would compare ways of updating the coefficients: using all earlier data or only a recent window. We would choose between those rules on a separate validation period before evaluating them on new data. Our research blog contains the full methods, results, references, and reproduction instructions. Thank you.

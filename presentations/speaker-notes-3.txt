@@ -1,24 +1,26 @@
 Team 14 · Arya Desai, Ayush Mehrotra, Mridul Iyer
 3-MINUTE PRESENTATION
 
-Short cues, not a word-for-word script. Point to the diagrams and explain one bullet at a time. Rehearse to the target timings; avoid filling pauses by repeating earlier points. Sources are preparation material.
+Full spoken script. Timestamps show target elapsed time from the beginning of the talk. Read the paragraphs, not the headings or timestamps. Allow short pauses for diagrams and speaker handoffs. Rehearse once with a timer; actual duration depends on speaking pace.
 
 SLIDE 1: Do extra factors explain industry returns?
 PRESENTER: Team 14
 TIME: 00:00–01:30 (90 seconds)
 
-- First 30 seconds: We are Team 14. We ask whether extra stock-market patterns help explain how industry returns change over time. More inputs should earn their place in the model.
-- Next 60 seconds: Point to the three model rows. CAPM uses the market. The Fama–French models add size and value, then profitability and investment. We use ten industries and 312 months.
-- Follow the arrow: coefficients use earlier data, but the evaluation uses the target month’s actual factors. That helps explain a completed month. It cannot forecast that month in advance.
-NEXT: Show the size of the gain and the forecasting check.
-SOURCE (not spoken): results/summary.json; docs/index.html#methods
+[00:00–00:30]
+Hello, we are Team 14. We studied whether extra stock-market factors help explain how industry returns change over time. A factor is a return pattern shared by many stocks. Our question matters because adding more inputs makes a model more complicated. We want to know how much useful explanation those extra inputs actually add.
+
+[00:30–01:30]
+We use ten US industry portfolios over 312 months, from 2000 through 2025. For each industry, we model its return above the risk-free return. CAPM, the Capital Asset Pricing Model, uses the overall market. The Fama–French three-factor model adds size and value. Its five-factor version also includes profitability and investment.
+
+Our main modeling choice is the timeline. We estimate coefficients using earlier months, then evaluate later months from 2015 through 2025. However, this comparison uses the target month's actual factors. It helps explain a month after those factors become known. It is not a forecast available before that month begins. We check forecasting separately using previous-month factors.
 
 SLIDE 2: The extra gain beyond FF3 is modest
 PRESENTER: Team 14
 TIME: 01:30–03:00 (90 seconds)
 
-- Final 90 seconds: RMSE means root mean squared error. It measures error size; lower is better. Read the bars: 3.654, 3.460, and 3.406 percentage points.
-- The FF3-to-FF5 step is only about 1.5% lower error. Nondurables improves, but energy gets worse. Eight of ten improvement intervals include zero, so the evidence is uncertain.
-- Point to the final line: the separate forecast uses previous-month factors and loses to the historical mean in every industry. Extra factors add some explanation here, but this result does not establish better advance forecasts.
-NEXT: End the talk.
-SOURCE (not spoken): results/out_of_sample.csv; results/loss_comparisons.csv; results/bootstrap_sensitivity.csv
+[01:30–02:15]
+The bars show RMSE, or root mean squared error. It summarizes error size, so lower is better. The average error across industries falls from 3.654 percentage points for CAPM to 3.460 for FF3 and 3.406 for FF5. The extra step from FF3 to FF5 lowers error by about 1.5 percent. That is a reduction in model error, not an increase in investment returns. The gain also varies: nondurables improves, while energy gets worse.
+
+[02:15–03:00]
+Eight of ten industry improvement intervals include zero, so the evidence for a broad gain is uncertain. The forecasting check gives the other half of the finding: using previous-month factors, FF5 loses to the industry's historical average in all ten industries. Extra factors add some explanation in this dataset, but that does not establish better advance forecasts. Our main lesson is to separate how well a model explains completed months from how well it predicts months still to come. Thank you.

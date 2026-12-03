@@ -8,7 +8,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = ['requirements.txt']
+ROOT_FILES = ['requirements.txt', 'package.json']
 DIRECTORIES = ['src', 'tests', 'data', 'results', 'docs', 'presentations']
 EXCLUDED = {
     'src/package_review.py',
@@ -24,11 +24,13 @@ TA-review draft for Data Challenge 10: industry returns and financial factor mod
 Extract the complete ZIP before opening files. The report and slides work offline.
 
 - [Research report](docs/index.html): methods, results, limitations, references, and AI-use disclosure.
+- [20-minute PowerPoint](presentations/Team_14_Twenty_Minute_Presentation.pptx).
+- [Three-minute PowerPoint](presentations/Team_14_Three_Minute_Presentation.pptx).
 - [Two-page live presentation PDF](presentations/Team_14_Three_Minute_Presentation.pdf).
 - [Three-minute HTML deck](presentations/3-minute.html).
 - [20-minute recording deck](presentations/20-minute.html).
 
-HTML decks include presenter notes (press N) and arrow-key navigation.
+PowerPoints contain audience slides only. HTML decks include full speaker scripts (press N) and arrow-key navigation.
 The recording deck is not a video recording.
 
 ## Reproduce the analysis
@@ -56,6 +58,10 @@ report, figures, and presentations. `results/` contains the numerical outputs;
 `docs/data/` contains matching copies used by the report's download links.
 `tests/` contains numerical and artifact verification checks.
 
+To regenerate the PowerPoints, install Node.js 20 or later and Chrome/Chromium,
+then run `npm install` and `npm run slides:pptx`. Set CHROME_PATH if needed.
+This optional export uses the same HTML content and result tables.
+
 To regenerate the PDF with installed Chrome or Chromium, run
 `python src/export_slides_pdf.py`. Alternatively use Print / Save PDF in the live
 deck, enable backgrounds, disable browser headers/footers, and verify two pages.
@@ -71,7 +77,7 @@ def submission_files():
         files.extend(p for p in (ROOT/name).rglob('*')
                      if p.is_file() and not p.is_symlink()
                      and p.relative_to(ROOT).as_posix() not in EXCLUDED
-                     and '__pycache__' not in p.parts and p.suffix != '.pyc'
+                     and '__pycache__' not in p.parts and 'node_modules' not in p.parts and p.suffix != '.pyc'
                      and p.name != '.DS_Store')
     return sorted(files)
 

@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +83,65 @@ class ArtifactChecks(unittest.TestCase):
             self.assertNotIn('slides-5.html', contents)
             self.assertNotIn('becomes nominally nonsignificant', contents)
             self.assertNotIn('p rises to 0.052', contents)
+
+    def test_full_scripts_have_contiguous_timestamps(self):
+        for minutes, count in [(20, 16), (3, 2)]:
+            text = (ROOT/f'presentations/speaker-notes-{minutes}.txt').read_text()
+            sections = re.split(r'^SLIDE \d+: ', text, flags=re.MULTILINE)[1:]
+            self.assertEqual(len(sections), count)
+            cursor = 0
+            for section in sections:
+                duration = int(re.search(r'\((\d+) seconds\)', section)[1])
+                start = cursor
+                chunks = re.findall(r'\[(\d\d):(\d\d)–(\d\d):(\d\d)\]\n(.+?)(?=\n\n\[|\Z)', section, re.S)
+                self.assertTrue(chunks)
+                for a,b,c,d,spoken in chunks:
+                    self.assertEqual(int(a)*60+int(b), cursor)
+                    end = int(c)*60+int(d)
+                    self.assertGreater(end, cursor)
+                    words = len(spoken.split())
+                    self.assertGreater(words, (end-cursor)*1.3)
+                    self.assertLess(words, (end-cursor)*2.5)
+                    cursor = end
+                self.assertEqual(cursor-start, duration)
+            self.assertEqual(cursor, minutes*60)
+            self.assertNotIn('NEXT:', text)
+            self.assertNotIn('Short cues', text)
+
+    def test_powerpoint_content_and_editable_charts(self):
+        ns = {'a':'http://schemas.openxmlformats.org/drawingml/2006/main',
+              'p':'http://schemas.openxmlformats.org/presentationml/2006/main',
+              'c':'http://schemas.openxmlformats.org/drawingml/2006/chart'}
+        summary = json.loads((ROOT/'results/summary.json').read_text())
+        for minutes, label, count, chart_count in [(20,'Twenty',16,7),(3,'Three',2,1)]:
+            path = ROOT/f'presentations/Team_14_{label}_Minute_Presentation.pptx'
+            with ZipFile(path) as archive:
+                names = archive.namelist()
+                slides = sorted([n for n in names if re.fullmatch(r'ppt/slides/slide\d+.xml',n)],
+                                key=lambda n:int(re.search(r'slide(\d+)',n)[1]))
+                self.assertEqual(len(slides), count)
+                notes = (ROOT/f'presentations/speaker-notes-{minutes}.txt').read_text()
+                titles = re.findall(r'^SLIDE \d+: (.+)$', notes, re.MULTILINE)
+                for name, title in zip(slides, titles):
+                    texts = [e.text or '' for e in ET.fromstring(archive.read(name)).findall('.//a:t',ns)]
+                    self.assertIn(title, texts)
+                    self.assertFalse(any('Speaker script' in s or 'NEXT:' in s for s in texts))
+                for name in names:
+                    if re.fullmatch(r'ppt/notesSlides/notesSlide\d+.xml',name):
+                        root = ET.fromstring(archive.read(name))
+                        for shape in root.findall('.//p:sp',ns):
+                            ph = shape.find('.//p:ph',ns)
+                            if ph is not None and ph.get('type')=='body':
+                                self.assertFalse(any(e.text for e in shape.findall('.//a:t',ns)))
+                charts = [ET.fromstring(archive.read(n)) for n in names if re.fullmatch(r'ppt/charts/chart\d+.xml',n)]
+                self.assertEqual(len(charts), chart_count)
+                bars = [r for r in charts if r.find('.//c:barChart',ns) is not None]
+                actual = [[float(e.text) for e in r.findall('.//c:ser/c:val/c:numRef/c:numCache/c:pt/c:v',ns)] for r in bars]
+                expected = [[summary['mean_industry_rmse'][m] for m in ['CAPM','FF3','FF5']]]
+                if minutes==20:
+                    expected += [[summary['mean_adjusted_r2'][m] for m in ['CAPM','FF3','FF5']],
+                                 [summary['mean_industry_rmse'][m] for m in ['mean','Lagged_FF5']]]
+                self.assertCountEqual(actual, expected)
 
 
 if __name__ == '__main__':

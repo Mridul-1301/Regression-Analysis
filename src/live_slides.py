@@ -23,11 +23,6 @@ def build_live_deck():
                                 '<strong>2000–2025:</strong> model industry return minus the risk-free return.',
                                 'Compare market-only, three-factor, and five-factor models.'),model_steps())+
                 '<div class="lane"><strong>Key choice</strong><span>Learn from earlier months</span><b>→</b><span>Explain a later month using its actual factors<small>This is explanation after factors become known</small></span></div>',
-        notes=[
-            'First 30 seconds: We are Team 14. We ask whether extra stock-market patterns help explain how industry returns change over time. More inputs should earn their place in the model.',
-            'Next 60 seconds: Point to the three model rows. CAPM uses the market. The Fama–French models add size and value, then profitability and investment. We use ten industries and 312 months.',
-            'Follow the arrow: coefficients use earlier data, but the evaluation uses the target month’s actual factors. That helps explain a completed month. It cannot forecast that month in advance.'
-        ],next='Show the size of the gain and the forecasting check.',
         source='results/summary.json; docs/index.html#methods'),
         dict(title='The extra gain beyond FF3 is modest',
              subtitle='2015–2025: error using the target month’s known factors',
@@ -38,11 +33,7 @@ def build_live_deck():
                                  f'Nondurables: <strong>{nd:.1f}% lower</strong> error.',
                                  f'Energy: <strong>{energy:.1f}% higher</strong> error.'),'wide')+
                      '<div class="takeaway">Most industry improvement intervals include zero.<small>Forecasting: lagged FF5 loses to the historical mean in all 10 industries.</small></div>',
-             notes=[
-                 f'Final 90 seconds: RMSE means root mean squared error. It measures error size; lower is better. Read the bars: {means["CAPM"]:.3f}, {means["FF3"]:.3f}, and {means["FF5"]:.3f} percentage points.',
-                 f'The FF3-to-FF5 step is only about {gain:.1f}% lower error. Nondurables improves, but energy gets worse. Eight of ten improvement intervals include zero, so the evidence is uncertain.',
-                 'Point to the final line: the separate forecast uses previous-month factors and loses to the historical mean in every industry. Extra factors add some explanation here, but this result does not establish better advance forecasts.'
-             ],next='End the talk.',source='results/out_of_sample.csv; results/loss_comparisons.csv; results/bootstrap_sensitivity.csv')]
+             source='results/out_of_sample.csv; results/loss_comparisons.csv; results/bootstrap_sensitivity.csv')]
     render(slides,3)
 
 

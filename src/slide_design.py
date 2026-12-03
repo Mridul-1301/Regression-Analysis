@@ -1,8 +1,9 @@
-"""Shared offline slide layout, diagrams, charts, and short presenter cues."""
+"""Shared offline slide layout, diagrams, charts, and full timed speaker scripts."""
 from pathlib import Path
 import csv
 import html
 import json
+from speaker_scripts import get_scripts
 
 ROOT = Path(__file__).resolve().parents[1]
 BYLINE = 'Team 14 · Arya Desai, Ayush Mehrotra, Mridul Iyer'
@@ -46,7 +47,8 @@ def bars(labels, values, title, maximum=None, digits=3, colors=None):
                     f'<rect x="170" y="{y}" width="{value/maximum*390:.3f}" height="44" rx="3" fill="{colors[i%len(colors)]}"/>',
                     f'<text x="{180+value/maximum*390:.3f}" y="{y+30}" font-size="25" font-weight="700">{value:.{digits}f}</text>']
     content.append(f'<text x="170" y="{height-4}" font-size="16" fill="#60737a">0</text>')
-    return f'<svg class="bar-chart" role="img" aria-label="{html.escape(title)}" viewBox="0 0 670 {height}">'+''.join(content)+'</svg>'
+    metadata = html.escape(json.dumps(dict(labels=labels, values=values, title=title, maximum=maximum, digits=digits, colors=colors)), quote=True)
+    return f'<svg data-chart="{metadata}" class="bar-chart" role="img" aria-label="{html.escape(title)}" viewBox="0 0 670 {height}">'+''.join(content)+'</svg>'
 
 
 def model_steps():
@@ -67,15 +69,25 @@ document.getElementById('prev').onclick=()=>show(current-1);document.getElementB
 
 def render(slides, minutes):
     assert sum(s['seconds'] for s in slides)==minutes*60
+    scripts = get_scripts(minutes)
+    assert len(scripts) == len(slides)
     sections=[]; note_html=[]; note_text=[]; elapsed=0
     for i,s in enumerate(slides,1):
         start=f'{elapsed//60:02d}:{elapsed%60:02d}';elapsed+=s['seconds'];end=f'{elapsed//60:02d}:{elapsed%60:02d}'
         sections.append(f'<section class="slide {s.get("style","")} {"live" if minutes==3 else ""} {"active" if i==1 else ""}" id="slide-{i}" aria-label="Slide {i}: {html.escape(s["title"])}" data-duration="{s["seconds"]}"><div class="kicker">Beyond Beta / Team 14 / {s["section"]}</div><h1>{s["title"]}</h1><p class="subtitle">{s["subtitle"]}</p><div class="content">{s["content"]}</div><div class="foot">{s["footer"]}</div><div class="folio">{i:02d} / {len(slides):02d}</div></section>')
         speaker=s.get('speaker','Team 14')
-        cues=''.join('<li>'+html.escape(t)+'</li>' for t in s['notes'])
-        note_html.append(f'<h2>{speaker} · {start}–{end}</h2><p>Use these cues to explain the visual. Do not read the sources aloud.</p><ul>{cues}</ul><p class="transition">Next: {html.escape(s["next"])}</p><p class="source">Sources: {html.escape(s["source"])}</p>')
-        note_text.append(f'SLIDE {i}: {s["title"]}\nPRESENTER: {speaker}\nTIME: {start}–{end} ({s["seconds"]} seconds)\n\n'+'\n'.join('- '+t for t in s['notes'])+'\nNEXT: '+s['next']+'\nSOURCE (not spoken): '+s['source'])
-    doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team 14 — '+str(minutes)+'-minute presentation</title><style>'+STYLE+'</style></head><body><main class="stage">'+''.join(sections)+'</main><nav class="toolbar" aria-label="Slide controls"><button id="prev">Previous</button><span id="counter" aria-live="polite"></span><button id="next">Next</button><button id="toggle" aria-pressed="false">Speaker cues (N)</button><button id="print">Print / Save PDF</button><a href="index.html">Research blog</a></nav><aside class="notes" id="notes" hidden><div id="notes-body"></div></aside><script>const notes='+json.dumps(note_html)+';'+SCRIPT+'</script></body></html>'
+        segments = scripts[i-1]
+        assert sum(duration for duration, _ in segments) == s['seconds']
+        cursor = elapsed-s['seconds']
+        spoken_html=[]; spoken_text=[]
+        for duration, words in segments:
+            stamp=f'{cursor//60:02d}:{cursor%60:02d}–{(cursor+duration)//60:02d}:{(cursor+duration)%60:02d}'
+            spoken_html.append('<h3>'+stamp+'</h3>'+''.join('<p>'+html.escape(p)+'</p>' for p in words.split('\n\n')))
+            spoken_text.append('['+stamp+']\n'+words)
+            cursor += duration
+        note_html.append(f'<h2>{speaker} · {start}–{end}</h2>'+''.join(spoken_html)+f'<p class="source">Source reference (not spoken): {html.escape(s["source"])}</p>')
+        note_text.append(f'SLIDE {i}: {s["title"]}\nPRESENTER: {speaker}\nTIME: {start}–{end} ({s["seconds"]} seconds)\n\n'+'\n\n'.join(spoken_text))
+    doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team 14 — '+str(minutes)+'-minute presentation</title><style>'+STYLE+'</style></head><body><main class="stage">'+''.join(sections)+'</main><nav class="toolbar" aria-label="Slide controls"><button id="prev">Previous</button><span id="counter" aria-live="polite"></span><button id="next">Next</button><button id="toggle" aria-pressed="false">Speaker script (N)</button><button id="print">Print / Save PDF</button><a href="index.html">Research blog</a></nav><aside class="notes" id="notes" hidden><div id="notes-body"></div></aside><script>const notes='+json.dumps(note_html)+';'+SCRIPT+'</script></body></html>'
     (ROOT/f'docs/slides-{minutes}.html').write_text(doc)
     (ROOT/f'presentations/{minutes}-minute.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../docs/slides-{minutes}.html"><title>{minutes}-minute presentation</title><a href="../docs/slides-{minutes}.html">Open presentation</a></html>')
-    (ROOT/f'presentations/speaker-notes-{minutes}.txt').write_text(BYLINE+f'\n{minutes}-MINUTE PRESENTATION\n\nShort cues, not a word-for-word script. Point to the diagrams and explain one bullet at a time. Rehearse to the target timings; avoid filling pauses by repeating earlier points. Sources are preparation material.\n\n'+'\n\n'.join(note_text)+'\n')
+    (ROOT/f'presentations/speaker-notes-{minutes}.txt').write_text(BYLINE+f'\n{minutes}-MINUTE PRESENTATION\n\nFull spoken script. Timestamps show target elapsed time from the beginning of the talk. Read the paragraphs, not the headings or timestamps. Allow short pauses for diagrams and speaker handoffs. Rehearse once with a timer; actual duration depends on speaking pace.\n\n'+'\n\n'.join(note_text)+'\n')

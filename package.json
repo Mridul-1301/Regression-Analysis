@@ -1,0 +1,7 @@
+{
+  "name": "beyond-beta-presentations",
+  "private": true,
+  "description": "Optional native PowerPoint export for the reproducible Python/HTML project",
+  "scripts": {"slides:pptx": "node src/export_powerpoint.cjs"},
+  "dependencies": {"jszip": "3.10.1", "playwright": "1.62.1", "pptxgenjs": "4.0.1"}
+}
