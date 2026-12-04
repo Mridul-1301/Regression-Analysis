@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browser', help='Path to a Chrome or Chromium executable')
-    parser.add_argument('--output', type=Path, default=ROOT/'presentations/Team_14_Three_Minute_Presentation.pdf')
+    parser.add_argument('--output', type=Path, default=ROOT/'presentations/Team14_Slides.pdf')
     args = parser.parse_args()
     candidates = [args.browser, shutil.which('google-chrome'), shutil.which('chromium'),
                   shutil.which('chromium-browser'),

@@ -156,7 +156,7 @@ async function build(data, minutes) {
    }
   }
  }
- const file=path.join(ROOT,'presentations',minutes===20?'Team_14_Twenty_Minute_Presentation.pptx':'Team_14_Three_Minute_Presentation.pptx');
+ const file=path.join(ROOT,'presentations',minutes===20?'Team14_20Minute_Presentation.pptx':'Team14_Slides.pptx');
  await pres.writeFile({fileName:file});await finalize(file,chartSources);
  console.log(`${file}: ${data.length} slides, ${chartSources.length} editable charts, no speaker cues or scripts embedded.`);
 }

@@ -1,53 +1,56 @@
-# Project decisions and final checks
+# Final project decisions
 
-Beyond Beta, Team 14 — Arya Desai, Ayush Mehrotra, Mridul Iyer.
-Last reviewed: December 3, 2026.
+Team 14 — Arya Desai, Ayush Mehrotra, Mridul Iyer. Reviewed December 4, 2026.
 
-## Research decisions
+## Research choices
 
-- Preserve the fixed January 2000–December 2025 sample, all ten value-weighted industries, archived September 2026 data vintage, and main estimates. The question concerns variation in each industry's returns over time.
-- Compare CAPM, published FF3, and FF5. Keep FF3_common to hold the first three FF5 factors identical when evaluating the additional two factors.
-- Distinguish later-month explanation using same-month factors from the separately fitted forecast using previous-month factors. The approximate 1.5% error reduction is explanatory; the lagged forecast loses to the expanding historical mean in every industry.
-- Preserve HAC inference on consecutive monthly data. After influential-observation trimming, report coefficient changes only: selected calendar gaps and residual-based selection invalidate the original trimmed-sample inference.
-- Retain the original 12-month, 2,000-repetition block bootstrap and the all-industry sensitivity checks using 6/12/24-month blocks and 10,000 repetitions. The two positive main intervals depend on block length.
-- Following Yuchen's feedback, add classical GRS joint-alpha tests and mean absolute alpha for all four contemporaneous specifications. Both covariance matrices use divisor T. Report the strong distributional/stability assumptions and unadjusted model p-values; a larger p-value does not prove a model better. Methods and references are in the blog.
-- Validate archived source hashes before analysis. Never silently refresh or overwrite the trusted manifest.
+- Keep the fixed January 2000–December 2025 sample: 312 months for each of ten value-weighted US industry portfolios, using archived September 2026 data. The main question concerns return variation over time.
+- Compare CAPM, published FF3, and FF5. Retain FF3_common to hold the first three FF5 inputs fixed when testing the two additional factors.
+- Distinguish same-month explanation from the separately fitted previous-month-factor forecast. The approximately 1.5% error reduction is explanatory; the lagged forecast loses to the expanding historical mean in all ten industries.
+- Keep genuine extreme returns. HAC uncertainty uses consecutive monthly observations. After selected influential-month removal, report coefficient changes only.
+- Retain the main 12-month, 2,000-repetition block bootstrap and 6/12/24-month sensitivity checks with 10,000 repetitions. The two positive main intervals depend on block length.
+- Include the TA-suggested classical GRS joint-alpha test and mean absolute alpha. Both covariance matrices use divisor T. State its strong assumptions and unadjusted model p-values; non-rejection does not establish zero alpha or a model ranking.
+- Verify source-file hashes before analysis. Keep the original source archives and manifest.
 
-## Deliverables and documentation
+## Final files
 
-- The research blog is the self-contained report, including the full AI disclosure, team-reported checks, methods, findings, limitations, references, and reproduction instructions. A separate AI_USAGE.md duplicates that content and has been removed.
-- README.md owns navigation, reproduction, and submission instructions. This file preserves decisions and verification, as Arya requested. These are the only retained Markdown documents.
-- Keep requirements.txt for installation. Exact observed numerical-library versions remain in results/summary.json; the duplicate requirements-observed.txt has been removed.
-- Keep two generated rehearsal-note files because they are needed for presenting. Both files now contain full spoken scripts with elapsed-time ranges, following Arya’s latest request. The 20-minute talk teaches the model names and ideas before showing comparisons; separate preparation paragraphs are omitted. The same material is available with N in the HTML deck. Explain the models and statistical terms before interpreting results. The three-minute notes retain the question/data/result focus and 30/60/90-second allocation.
-- Preserve the 16-slide, 20-minute recording deck and the exactly two-slide, three-minute live deck. HTML remains the layout source; the live PDF is a two-page submission export. Arya subsequently requested native PowerPoint files too, so both final decks now have reproducible PPTX exports. The obsolete five-minute deck is not needed.
-- Keep results/ and docs/data/: the latter contains matching files used by the blog's download links. Keep source archives and tests for reproduction.
-- Do not send messages to the TA or alter the existing TA ZIP. It is a preserved review snapshot and may differ from the finalized repository. The packaging command is available only for a later explicit request.
-- Arya authorized the final cleanup, commit, and push to the existing Arya branch. Do not replace another branch or force-push remote history.
+- The blog is the report, including methods, results, limitations, references, AI disclosure, and team verification. Separate AI-use documents are unnecessary.
+- README.md describes the project, findings, files, and reproduction. This file retains decisions, verification, and the submission handoff. These are the only project Markdown documents.
+- Keep the 16-slide 20-minute PowerPoint, two-slide live PowerPoint, two-page live PDF, and two timestamped speaker scripts. Mridul presents slides 1–5, Arya 6–10, Ayush 11–16. Scripts target 6:05, 7:10, and 6:45 respectively; actual pacing needs rehearsal.
+- PowerPoints contain audience content only. HTML decks are the canonical layout source and include the full scripts via N. Editable PowerPoint charts use the same result tables. Rolling uncertainty uses light boundary lines in PowerPoint and shading in HTML, with identical limits.
+- Keep the analysis, generators, tests, Python requirements, optional PowerPoint-export dependencies, and result tables. docs/data contains the published download copies and must stay aligned with results.
+- Remove the obsolete TA ZIP builder and redundant HTML redirect launchers. The canonical decks remain in docs. Arya explicitly authorized deletion of the old TA draft ZIP on December 4. No replacement ZIP is needed for the announced submission.
+- Leave the movie untouched, outside Git. Retain .git and the local Python environment; remove disposable project caches and Finder metadata.
 
-## Verification evidence
+## Submission and publication
 
-The December 3 TA-feedback revision passed 15 tests and reproduced all 49 generated files in a fresh copy with the installed numerical environment. Independent GRS checks used an OLS intercept-covariance calculation, the single-asset squared-t identity, and return-unit scaling. Browser checks covered all 18 slides, report controls, local links, loaded figures, navigation, and notes. Both live-PDF pages were rendered and inspected. All 22 outputs that predated GRS remained byte-identical.
+- The latest announcement supersedes email and Canvas Inbox instructions. One teammate uploads the recording to the video Drive folder by December 4, uploads Team14_Slides.pdf to the slides Drive folder by December 6 at 11:59 p.m. ET, and submits team 14 plus the public blog URL through the form by December 11. The destinations are listed below.
+- Earlier email/Canvas submissions must be submitted again through the new destinations. No uploads or form submissions are performed by this cleanup.
+- December 4 live check: the expected GitHub Pages URL returns 404. The repository is private and Pages is disabled. The connected account has push access but no admin access. Mridul or another repository admin must enable public Pages hosting from Arya /docs and verify the URL before submitting the blog.
+- Commit and push final project changes to Arya without rewriting another branch or force-pushing.
 
-The final documentation and speaking-note revision leaves all numerical outputs unchanged. Final checks passed: all 15 tests, byte-identical regeneration of all 49 generated files from a clean copy, browser navigation and rendering for both decks, exact 20-minute and three-minute target allocations, and an unchanged checksum for the existing ZIP. That earlier script was superseded by the presentation redesign below. Spoken-script timing is a rehearsal target, not a measured recording duration. A fresh dependency installation on another platform has not been verified.
+### Upload handoff
 
-Yuchen reported independently reproducing the earlier draft's main results from cleaned data. That external check and the automated checks support implementation accuracy; they do not establish causality or an optimal model.
+One person submits for Team 14 through the [final project folder](https://drive.google.com/drive/folders/1ui3bZKUmmigMkZYTfpeQI4TQTmNKZzu2), signing in to Google:
 
-Recording, Canvas submission, and public blog submission remain human actions. A push to Arya alone does not establish that GitHub Pages deploys that branch. Deadlines and deployment instructions are in README.md.
+- **Video:** upload the existing recording to the [video folder](https://drive.google.com/drive/folders/1x182BtF-1K-HdnJsKP65biusJaz9KjGf) by Friday, December 4, 2026. No cutoff time is stated. The current movie filename includes Team 14; the file is outside Git and unchanged.
+- **Live slides:** upload [Team14_Slides.pdf](presentations/Team14_Slides.pdf) to the [slides folder](https://drive.google.com/drive/folders/1GBZ_-wSjmM2mNlKbPAA8tke2FPh63M9G) by Sunday, December 6, 2026, 11:59 p.m. ET. Keep the PowerPoint as the editable/presenting version.
+- **Blog:** enter team number **14** and the verified public GitHub-hosted URL in the [blog form](https://docs.google.com/forms/d/e/1FAIpQLSfdcGx9r3T-qyzpSzU46Tac6fwFuIFcK9g_CGCfqqni3n8WvA/viewform) by Friday, December 11, 2026. No cutoff time is stated.
 
-## Presentation redesign and speaker order
+Speaker scripts, internal Markdown files, the project ZIP, code, and the 20-minute slide deck are not requested uploads. Materials previously emailed or sent through Canvas must be resubmitted through these destinations. Both upload filenames must include the team number. Changing a video extension does not convert its format.
 
-Arya requested bullet-led slides, explanatory diagrams, a smoother teaching sequence, and much shorter notes. The 16-slide talk now moves through question, data, CAPM, FF3, FF5, preparation, evaluation timing, measures, results, reliability, AI verification, and limits. Model and timing diagrams replace unexplained equations and dense prose; chart labels come from the numerical outputs. The two-slide live talk retains one question/design slide and one result slide, including the lagged-forecast caveat.
+The live talk is December 8 after the exam at regular class time in Hill Center 116, Busch Campus. Team 14 speaks 13th. The three-minute allocation is 30 seconds for the question, 60 for data and one modeling choice, and 90 for the result.
 
-Speaker blocks are fixed: Mridul 1–5 (6:05), Arya 6–10 (7:10), Ayush 11–16 (6:45). The initial redesign used short cues. Arya’s subsequent request supersedes that choice with the full scripts described below. The speaker blocks and time allocations stay fixed.
+### Publish the blog
 
-Redesign verification passed: 15 tests, including the exact speaker order; all 49 generated files reproduced byte-for-byte in a clean copy. All 18 slides were rendered and visually reviewed, with automated checks for footer overlap, navigation, and notes. The refreshed PDF has exactly two pages, both visually inspected. Numerical outputs and the existing TA ZIP remain unchanged.
+Mridul or another repository admin needs to enable GitHub Pages for the final `Arya` branch and `/docs` folder, using a repository/account configuration that supports public Pages. The current account cannot change these settings. Follow the [GitHub Pages configuration instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-Installed and read [Anthropic’s official PPTX skill](https://github.com/anthropics/skills/tree/main/skills/pptx) using the skill installer. The reviewed repository had about 204,000 stars, versus about 30,800 for the dedicated Guizang HTML presentation repository; these are repository-wide counts, not individual-skill ratings. Applied its single-message, visual-layout, and rendered-QA guidance to the existing HTML/PDF workflow. Also consulted [Penn State’s message-and-visual-evidence guidance](https://writing.engr.psu.edu/assertion_evidence_EA.html), while honoring the requested bullets. The installed skill is not a dependency for reproducing this project. Chrome’s interactive control was unavailable; research used web/GitHub tools and artifact rendering used local headless Chrome.
+The expected URL is [mridul-1301.github.io/Regression-Analysis](https://mridul-1301.github.io/Regression-Analysis/). It returned 404 on December 4. After deployment, verify the page without signing in, its industry selector, slides, and downloads. Only then submit the URL through the form. No upload, publication setting change, or form submission was performed during cleanup.
 
-## Final PowerPoints and full scripts
+## Verification
 
-Arya explicitly requested final shareable `.pptx` files and full timestamped `.txt` speaker notes. This supersedes the earlier HTML/PDF-only and cue-only choices. Preserve both HTML versions and the two-page PDF for the existing workflow, and provide two audience-only PowerPoints without embedded speaker text. Full scripts are generated from `src/speaker_scripts.py`; reported numbers use the same result tables as the slides. The long script has about 2,330 words, and the live script about 315 words. Elapsed-time blocks allow pauses and handoffs; a timed rehearsal is still necessary.
+The December 3 version passed 17 tests, reproduced all 49 then-generated files in a clean copy, and passed PowerPoint structural and rendered-layout checks. All 3,036 rolling estimates and interval limits matched the result table. Yuchen independently reproduced the earlier draft's main results. These checks support implementation accuracy, not causality or optimality. Fresh dependency installation on another platform has not been tested.
 
-The optional Node exporter uses the requested PPTX skill’s native-object workflow. HTML supplies layout and comparison-chart values; rolling-chart data come from `results/rolling.csv`. PowerPoint charts have editable worksheets with source notes. Rolling uncertainty uses light boundary lines in PowerPoint and shading in HTML, with identical estimates and interval limits. Local PowerPoint files are required by the request to commit deliverables to the repository. No external presentation service is a dependency. The scientific analysis and the existing TA ZIP remain unchanged.
+The final cleanup preserves the numerical analysis and presentation content. It changes submission filenames/instructions and removes unnecessary packaging/navigation files. The clean rebuild now covers 47 generated files because the two redirect launchers were removed.
 
-Final checks passed: 17 tests, including contiguous script timestamps, speaker order, PowerPoint slide counts/titles, absent embedded scripts, and comparison-chart values. A clean copy reproduced all 49 Python-generated files exactly. Both PPTX packages passed structural validation and all 18 exported slides were rendered through LibreOffice and visually reviewed. All 3,036 rolling estimates and interval limits match the result table exactly. Browser navigation and full-script display passed for both HTML decks. The source data, numerical outputs, blog, and existing TA ZIP remain byte-identical. PowerPoint export used the installed pinned Node packages; a fresh installation on another platform was not tested.
+December 4 final verification passed: all 17 tests; byte-identical rebuilding of all 47 remaining generated files; structural checks for both PowerPoints; visual inspection of both submission-PDF pages; and browser checks of the report and all 18 slides. Every retained research/data/presentation file matches its pre-cleanup contents, including renamed files. The recording’s size, modification time, and inode are unchanged. Only submission instructions, navigation/packaging cleanup, filenames, and generated-path references changed.

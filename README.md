@@ -1,41 +1,37 @@
-# Industry returns and financial factor models
+# Beyond Beta: industry returns and financial factor models
 
-**Beyond Beta · Team 14** · Arya Desai, Ayush Mehrotra, and Mridul Iyer · Rutgers Graduate Regression Analysis (16:960:563)
+**Team 14:** Arya Desai, Ayush Mehrotra, and Mridul Iyer
 
-A reproducible study for [Data Challenge 10](https://regression-data-challenges.haloru2026.chatgpt.site/#factors). We compare CAPM, published Fama–French three- and five-factor models, a controlled nested comparison, and a separate lagged-factor forecast for ten US industry portfolios over 2000–2025.
+Rutgers Graduate Regression Analysis (16:960:563)
 
-## Start here
+A reproducible study for [Data Challenge 10](https://regression-data-challenges.haloru2026.chatgpt.site/#factors). We ask how much additional financial factors explain changes in industry returns over time, whether those relationships stay stable, and whether previous-month factors improve forecasts.
 
-Extract the complete ZIP before opening any files. The report and HTML slides open in a browser. The shareable PowerPoint files open in PowerPoint or another compatible presentation app. Python is needed to regenerate the analysis.
+## Study and findings
 
-- **Research blog:** [docs/index.html](docs/index.html).
-- **20-minute PowerPoint:** [Team_14_Twenty_Minute_Presentation.pptx](presentations/Team_14_Twenty_Minute_Presentation.pptx), 16 slides. [HTML version](presentations/20-minute.html).
-- **Three-minute PowerPoint:** [Team_14_Three_Minute_Presentation.pptx](presentations/Team_14_Three_Minute_Presentation.pptx), exactly two slides. [HTML version](presentations/3-minute.html).
-- **Canvas slide attachment:** [Team_14_Three_Minute_Presentation.pdf](presentations/Team_14_Three_Minute_Presentation.pdf), two pages exported from the live HTML deck.
-- **Full timestamped speaker scripts:** [20-minute notes](presentations/speaker-notes-20.txt) and [three-minute notes](presentations/speaker-notes-3.txt).
-- **AI disclosure and team verification:** [the blog’s AI integration section](docs/index.html#ai).
-- **Decisions and verification:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md).
+We use 312 monthly observations for each of ten value-weighted US industry portfolios, January 2000–December 2025, from the archived September 2026 Kenneth French data. The outcome is the industry return minus the risk-free return.
 
-Both decks use short bullets, explanatory diagrams, and charts. The separate `.txt` files provide full spoken scripts, elapsed-time ranges, and speaker handoffs. CAPM, FF3, and FF5 are introduced before the comparisons. The three-minute script follows the required 30/60/90-second structure. Rehearse with a timer: the allocations are targets, and speaking pace determines the actual duration.
+- **CAPM** uses the market excess return. **Fama–French three-factor (FF3)** adds size and value. **Fama–French five-factor (FF5)** adds profitability and investment. A controlled FF3_common comparison holds the first three FF5 inputs fixed.
+- Mean adjusted R² rises from **0.585** under CAPM to **0.642** under FF3 and **0.665** under FF5.
+- Over the 2015–2025 expanding-window evaluation, mean industry RMSE falls from **3.460** to **3.406 percentage points** between FF3 and FF5, about **1.5%**. Industry gains vary; most paired bootstrap intervals include zero, and the two positive main intervals depend on block length.
+- The January 2013 interaction test rejects joint coefficient stability in eight industries after multiple-testing adjustment. No individual FF5 alpha passes the 5% Benjamini–Hochberg threshold.
+- Supplementary classical GRS joint-alpha p-values are **0.0893**, **0.0485**, and **0.0738** for CAPM, FF3, and FF5. Mean absolute alpha falls from **0.196** to **0.176** to **0.167 pp/month**. These model p-values are unadjusted and rely on strong assumptions; they do not establish a model ranking.
+- The separate lagged-factor forecast loses to the expanding historical mean in **all ten industries**.
 
-The PowerPoints contain audience-facing slides only, with editable text, diagrams, tables, and charts. They have no presenter cues or scripts embedded. The HTML versions work offline, use arrow keys for navigation, and show the matching full script with N. Both formats derive from the same slide content and numerical outputs. The live PDF is a two-page export of the HTML version.
+The same-month models explain realized returns using the target month's factors. Their improvement is not evidence of a forecast available before that month begins. Revised historical data also do not constitute a point-in-time investment backtest. Influential-observation trimming is a coefficient sensitivity check only.
 
-## Central findings
+## Read and present
 
-The fixed sample has 312 monthly observations per industry:
+- **Research blog:** [docs/index.html](docs/index.html), the complete report with methods, evidence, limitations, references, and AI disclosure.
+- **20-minute presentation:** [PowerPoint](presentations/Team14_20Minute_Presentation.pptx) · [HTML](docs/slides-20.html).
+- **Three-minute presentation:** [two-page PDF](presentations/Team14_Slides.pdf) · [PowerPoint](presentations/Team14_Slides.pptx) · [HTML](docs/slides-3.html).
+- **Internal speaker scripts:** [20-minute script](presentations/speaker-notes-20.txt) · [three-minute script](presentations/speaker-notes-3.txt).
+- **Project decisions and verification:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md).
 
-- Mean adjusted R² is 0.585 for CAPM, 0.642 for FF3, and 0.665 for FF5.
-- In expanding-window conditional evaluation over 2015–2025, mean industry RMSE falls from 3.460 pp under FF3 to 3.406 pp under FF5, approximately 1.5%. Industry gains vary and most paired bootstrap intervals include zero. The positive intervals for nondurables and shops depend on block length.
-- The January 2013 interaction test rejects joint coefficient stability in eight industries after multiple-testing adjustment.
-- No individual FF5 alpha passes the 5% Benjamini–Hochberg threshold.
-- The supplementary classical GRS joint-alpha test gives p = 0.0893 (CAPM), 0.0485 (FF3), and 0.0738 (FF5). Mean absolute alpha falls from 0.196 to 0.176 to 0.167 pp/month. The borderline FF3 rejection is unadjusted across models and relies on stronger assumptions than HAC inference; it does not establish a model ranking. Full results, including FF3_common, are in `results/grs.csv`.
-- The separate lagged-factor model loses to the expanding historical mean in all ten industries.
+PowerPoints contain audience-facing slides only, with editable text, diagrams, tables, and charts. HTML decks work offline, support arrow-key navigation, and show the matching full speaker script with N. The long deck assigns slides 1–5 to Mridul, 6–10 to Arya, and 11–16 to Ayush. Script timings are rehearsal targets.
 
-The contemporaneous models explain realized returns using the target month's factors. Their errors are not evidence of forecasts available before that month begins. All experiments use the archived September 2026 data vintage and do not constitute a point-in-time investment backtest. Influential-observation trimming is a coefficient sensitivity check only; trimmed-sample p-values are deliberately absent.
+## Reproduce the analysis and report
 
-## Reproduce
-
-Use Python 3.11 or later. The delivered numerical run used Python 3.14.7; exact library versions are recorded in `results/summary.json`. From this directory:
+Use Python 3.11 or later. The delivered run used Python 3.14.7; exact numerical-library versions are recorded in [results/summary.json](results/summary.json).
 
 ```sh
 python3 -m venv .venv
@@ -47,77 +43,46 @@ python src/build_slides.py
 python -m unittest discover -s tests -v
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate` instead. The broad dependency constraints support installation across systems; numerical rounding and font rendering may vary across versions. The observed versions are recorded once in `results/summary.json`; `requirements.txt` contains portable installation constraints.
+On Windows, activate with `.venv\Scripts\activate`. Library versions and fonts may affect rounding or rendering across environments.
 
-The analysis validates the original ZIPs against `data/raw/manifest.json` before writing results. It never downloads replacements. It regenerates the cleaned data, result tables, and six figures. The report generator copies the result tables into `docs/data` for blog downloads. The slide generator rebuilds both HTML decks and both note files. The study period and interpretive prose are intentionally fixed; changing the research design requires reviewing that prose as well as regenerating the outputs.
+The analysis verifies archived source hashes before rebuilding the cleaned data, result tables, and six figures. It never downloads replacement inputs. The report generator copies the results into `docs/data` for its download links. The slide generator rebuilds both HTML decks and both scripts. Changing the research design requires reviewing the fixed study-period text and interpretations as well as regenerating outputs.
 
-To regenerate the Canvas PDF using installed Chrome or Chromium:
+To export the two-page PDF with installed Chrome or Chromium:
 
 ```sh
 python src/export_slides_pdf.py
 ```
 
-If browser discovery fails, pass `--browser /path/to/chrome`. Alternatively open `docs/slides-3.html`, select Print / Save PDF, use the page size supplied by the document, enable background graphics, and disable browser headers/footers. Check that the export has exactly two pages. Browser/PDF metadata can vary between runs even when page content is identical.
+If needed, pass `--browser /path/to/chrome`. Alternatively print `docs/slides-3.html` to PDF with background graphics enabled and browser headers/footers disabled. Verify that the output has two pages.
 
-To rebuild both native PowerPoints after regenerating the HTML, install Node.js 20 or later and Chrome/Chromium, then run:
+To rebuild the editable PowerPoints after generating the HTML, use Node.js 20 or later and Chrome/Chromium:
 
 ```sh
 npm install
 npm run slides:pptx
 ```
 
-These optional JavaScript dependencies are used only for PowerPoint export. The analysis, blog, HTML slides, and scripts retain their Python workflow. If Chrome is not found, set the `CHROME_PATH` environment variable to its executable. The exporter measures the canonical HTML layout and writes native PowerPoint objects. Comparison charts use the full-precision values embedded by the Python generator; rolling charts use `results/rolling.csv`. PowerPoint shows the rolling uncertainty limits as two light lines, while HTML uses shading between the same limits. Each chart includes editable data and a source reference in its embedded workbook. ZIP timestamps and Office metadata can vary between exports, so compare slide content and chart data rather than binary checksums.
+Set `CHROME_PATH` if the exporter cannot find the browser. These optional JavaScript packages are only for PowerPoint export. The exporter measures the HTML layout and uses the same full-precision result values. Rolling uncertainty appears as boundary lines in PowerPoint and shading in HTML, using identical limits. Chart workbooks include editable data and source references. Office/PDF metadata can vary between exports even when content is unchanged.
 
-To serve the blog locally, run `python -m http.server 8000 --directory docs` and open [localhost:8000](http://localhost:8000). Direct file opening also works.
+To view the report locally, open `docs/index.html` directly or run `python -m http.server 8000 --directory docs` and visit [localhost:8000](http://localhost:8000).
 
-The existing TA ZIP is a preserved review snapshot and is not updated by the normal reproduction commands. Only when a new package is wanted, regenerate and check the deliverables, then run:
-
-```sh
-python src/package_review.py
-```
-
-This creates `Beyond_Beta_Team14_TA_Draft.zip` in the parent directory from the current files, including reviewed uncommitted edits. The ZIP has a short reviewer README and `requirements.txt`, plus the report, decks, PDF, data, analysis code, results, and tests. It omits internal Markdown documents, separate rehearsal notes, the assignment-page snapshot, the packaging script, environments, Git files, and caches. AI disclosure remains in the report, full scripts remain accessible in the HTML versions, and exact library versions remain in `results/summary.json`. The packager verifies every included source file and the generated reviewer README.
-
-## Project files
+## Repository structure
 
 | Path | Purpose |
 | --- | --- |
-| `data/raw/` | Original data ZIPs, source manifest, assignment-page snapshot |
+| `data/raw/` | Original data archives, checksum manifest, assignment reference |
 | `data/processed/` | Aligned monthly data in percentage points |
-| `src/analyze.py` | Parsing, regressions, uncertainty, evaluation, sensitivity checks, figures |
+| `src/analyze.py` | Parsing, regressions, evaluation, uncertainty, sensitivity checks, figures |
 | `src/build_report.py` | Research-blog generation and published result copies |
-| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | Recording and live decks, shared diagrams/layout, and script generation |
-| `src/speaker_scripts.py` | Full spoken scripts with timed sections and result-driven numbers |
-| `src/export_powerpoint.cjs`, `package.json` | Optional native PowerPoint export and pinned JavaScript dependencies |
-| `src/export_slides_pdf.py` | Browser export of the live HTML deck |
-| `src/package_review.py` | Clean TA-review ZIP creation |
+| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | HTML slide content and layout |
+| `src/speaker_scripts.py` | Full timed speaker scripts with result-driven values |
+| `src/export_slides_pdf.py`, `src/export_powerpoint.cjs` | PDF and native PowerPoint exports |
 | `results/` | Estimates, predictions, diagnostics, sensitivity results, environment summary |
-| `docs/` | Self-contained GitHub Pages site, slides, assets, and downloadable tables |
-| `presentations/` | Shareable PowerPoints, HTML launchers, timestamped scripts, and two-page PDF |
-| `tests/` | Independent numerical, provenance, timing, and generated-file checks |
+| `docs/` | Self-contained research blog, HTML decks, assets, downloadable result tables |
+| `presentations/` | Final presentation files and internal speaker scripts |
+| `tests/` | Independent numerical, provenance, timing, link, and presentation checks |
+| `requirements.txt`, `package.json` | Python dependencies and optional PowerPoint-export dependencies |
 
-## Submission requirements
+## Sources and AI assistance
 
-The professor's announcement requires a 20-minute recording and a GitHub-hosted research blog. Yuchen's later announcement changes the separate in-class talk from five minutes to three minutes.
-
-| Deliverable | Deadline | Instructions |
-| --- | --- | --- |
-| Recorded presentation | December 4, 2026 | 20-minute video explaining the question, data, methods, AI use, validation, findings, and limitations. Confirm the submission destination and cutoff time through the course channel. |
-| Live-talk slides | December 6, 2026, 11:59 p.m. ET | One teammate sends the two-page slide PDF to Yuchen through Canvas Inbox, with **Team 14** in the subject. |
-| Live presentation | December 8, 2026 | Three minutes total, after the two-hour exam at regular class time in Hill Center 116, Busch Campus. Team 14 speaks 13th. |
-| Final research blog | December 11, 2026 | Submit a publicly accessible GitHub-hosted blog link. The supplied announcement does not specify a cutoff time. |
-
-For the live talk, allocate 30 seconds to the question and motivation, 60 seconds to the data and one modeling choice, and 90 seconds to one result. Rehearse with a timer, including any speaker handoffs. The notes provide target allocations, not guaranteed spoken durations.
-
-Recording roles: **Mridul covers slides 1–5 (6:05), Arya covers slides 6–10 (7:10), and Ayush covers slides 11–16 (6:45).** The notes include one handoff between each speaker’s block. Confirm contributions and rehearse the substantive explanations before recording. Where possible, request early TA feedback on the blog. A ZIP is a supplementary feedback package, not a substitute for the recording, slides, or public blog link.
-
-## Publish the blog
-
-Repository: [Mridul-1301/Regression-Analysis, Arya branch](https://github.com/Mridul-1301/Regression-Analysis/tree/Arya).
-
-1. Commit and push the reviewed version to `Arya`.
-2. In repository **Settings → Pages**, select **Deploy from a branch**, branch **Arya**, folder **/docs**. If the reviewed project is later merged into `main`, align the deployment branch with that version.
-3. After deployment, verify the [expected blog URL](https://mridul-1301.github.io/Regression-Analysis/), the industry selector, both presentation links, and result downloads.
-4. Submit the verified public blog link. Local generation does not establish that deployment or submission has occurred.
-
-Publishing follows the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Preserve the Kenneth French acknowledgments; no blanket license is asserted over the source data.
+Data and factor definitions come from the Kenneth French Data Library. The blog includes the research references, Codex assistance disclosure, and team verification. Preserve the source acknowledgments; no blanket license is asserted over the underlying data.

@@ -114,7 +114,7 @@ class ArtifactChecks(unittest.TestCase):
               'c':'http://schemas.openxmlformats.org/drawingml/2006/chart'}
         summary = json.loads((ROOT/'results/summary.json').read_text())
         for minutes, label, count, chart_count in [(20,'Twenty',16,7),(3,'Three',2,1)]:
-            path = ROOT/f'presentations/Team_14_{label}_Minute_Presentation.pptx'
+            path = ROOT/'presentations'/('Team14_20Minute_Presentation.pptx' if minutes==20 else 'Team14_Slides.pptx')
             with ZipFile(path) as archive:
                 names = archive.namelist()
                 slides = sorted([n for n in names if re.fullmatch(r'ppt/slides/slide\d+.xml',n)],
