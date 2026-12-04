@@ -46,12 +46,20 @@ LONG = [
 ]
 
 SHORT = [
-[(30, """Hello, we are Team 14. We studied whether extra stock-market factors help explain how industry returns change over time. A factor is a return pattern shared by many stocks. Our question matters because adding more inputs makes a model more complicated. We want to know how much useful explanation those extra inputs actually add."""),
- (60, """We use ten US industry portfolios over 312 months, from 2000 through 2025. For each industry, we model its return above the risk-free return. CAPM, the Capital Asset Pricing Model, uses the overall market. The Fama–French three-factor model adds size and value. Its five-factor version also includes profitability and investment.
+[(30, """Hello, we are Team 14: Arya, Ayush, and Mridul. We asked whether extra stock-market factors help explain how industry returns change from month to month. A factor is a pattern shared by many stocks. More factors make a model more complicated, so we wanted to check how much useful explanation that extra complexity adds."""),
+ (60, """We use ten US industry portfolios from the Kenneth French Data Library: 312 months from 2000 through 2025. Each portfolio groups stocks from one industry and gives larger firms more weight. We model returns above the risk-free return.
 
-Our main modeling choice is the timeline. We estimate coefficients using earlier months, then evaluate later months from 2015 through 2025. However, this comparison uses the target month's actual factors. It helps explain a month after those factors become known. It is not a forecast available before that month begins. We check forecasting separately using previous-month factors.""")],
-[(45, """The bars show RMSE, or root mean squared error. It summarizes error size, so lower is better. The average error across industries falls from {rmse_capm} percentage points for CAPM to {rmse_ff3} for FF3 and {rmse_ff5} for FF5. The extra step from FF3 to FF5 lowers error by about {gain} percent. That is a reduction in model error, not an increase in investment returns. The gain also varies: nondurables improves, while energy gets worse."""),
- (45, """Eight of ten industry improvement intervals include zero, so the evidence for a broad gain is uncertain. The forecasting check gives the other half of the finding: using previous-month factors, FF5 loses to the industry's historical average in all ten industries. Extra factors add some explanation in this dataset, but that does not establish better advance forecasts. Our main lesson is to separate how well a model explains completed months from how well it predicts months still to come. Thank you.""")]
+On the right, CAPM means Capital Asset Pricing Model. It uses the market. The Fama–French three-factor model, FF3, includes size and value patterns. FF5 also includes profitability and investment patterns.
+
+The timeline shows our key choice. We first fit each industry using 2000 through 2014, then update the fit each month through 2025. We use each target month's actual factors. That explains a month after it unfolds. We test forecasting separately, using the previous month's factors.""")],
+[(45, """The chart shows root mean squared error, or RMSE, which summarizes the size of the model's errors. Lower is better. Averaging across the ten industries, error falls from {rmse_capm} percentage points for CAPM to {rmse_ff3} for FF3 and {rmse_ff5} for FF5.
+
+That last step is only a {gain} percent reduction in error. It is not an increase in investment returns. The gain varies too: nondurables has {gain_nd} percent lower error, while energy has {loss_energy} percent higher error."""),
+ (45, """In eight of ten industries, the 95 percent interval for improvement includes zero. We cannot clearly rule out no improvement for most industries.
+
+The bottom panel shows the separate forecasting check. Using the previous month's factors, FF5 has average error of {rmse_lagged}, compared with {rmse_mean} for the historical mean. That simple baseline is each industry's average return observed so far. It beats lagged FF5 in all ten industries.
+
+Our conclusion is that FF5 adds a small, uneven explanatory gain. This forecasting version does not beat the simple average. Thank you.""")]
 ]
 
 

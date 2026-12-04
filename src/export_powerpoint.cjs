@@ -164,6 +164,9 @@ async function build(data, minutes) {
 }
 
 (async()=>{
+ const args=process.argv.slice(2);
+ if(args.length && !(args.length===2 && args[0]==='--minutes' && ['3','20'].includes(args[1])))throw new Error('Usage: node src/export_powerpoint.cjs [--minutes 3|20]');
+ const selectedMinutes=args.length?[Number(args[1])]:[20,3];
  const browserPath=process.env.CHROME_PATH||['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium',process.env.PROGRAMFILES&&path.join(process.env.PROGRAMFILES,'Google/Chrome/Application/chrome.exe')].find(p=>p&&fs.existsSync(p));
  if(!browserPath)throw new Error('Set CHROME_PATH to your installed Chrome/Chromium executable.');
  const layoutDir=fs.mkdtempSync(path.join(os.tmpdir(),'team14-layout-'));
@@ -175,7 +178,7 @@ async function build(data, minutes) {
   if(result.error||result.status!==0)throw new Error('Slide source generation failed: '+(result.error||result.stderr));
   browser=await chromium.launch({executablePath:browserPath,headless:true});
   const page=await browser.newPage({viewport:{width:1280,height:900}});
-  for(const minutes of [20,3])await build(await inspect(page,minutes,layoutDir),minutes);
+  for(const minutes of selectedMinutes)await build(await inspect(page,minutes,layoutDir),minutes);
  }finally{
   if(browser)await browser.close();
   fs.rmSync(layoutDir,{recursive:true,force:true});

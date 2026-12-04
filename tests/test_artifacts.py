@@ -74,16 +74,22 @@ class ArtifactChecks(unittest.TestCase):
         summary = json.loads((ROOT/'results/summary.json').read_text())
         article = (ROOT/'docs/index.html').read_text()
         live = render(get_live_slides(),3,write_notes=False)
+        script = (ROOT/'notes/speaker-notes-3.txt').read_text()
         for model in ['CAPM','FF3','FF5']:
             value = f'{summary["mean_industry_rmse"][model]:.3f}'
             self.assertIn(value, article)
             self.assertIn(value, live)
+            self.assertIn(value, script)
+        for model in ['mean','Lagged_FF5']:
+            value = f'{summary["mean_industry_rmse"][model]:.3f}'
+            self.assertIn(value, live)
+            self.assertIn(value, script)
         import csv
         with (ROOT/'results/grs.csv').open() as source:
             for row in csv.DictReader(source):
                 self.assertIn(f'{float(row["p"]):.4f}', article)
                 self.assertIn(f'{float(row["mean_abs_alpha_pp"]):.3f}', article)
-        self.assertIn('lagged FF5 loses to the historical mean in all 10 industries', live)
+        self.assertIn('Lagged FF5 loses to the historical mean in all 10 industries', live)
         self.assertNotIn('we do not conduct a joint GRS', article)
         for name in ['docs/index.html','notes/speaker-notes-20.txt','notes/speaker-notes-3.txt']:
             contents = (ROOT/name).read_text()
@@ -132,6 +138,9 @@ class ArtifactChecks(unittest.TestCase):
                 for name, title in zip(slides, titles):
                     texts = [e.text or '' for e in ET.fromstring(archive.read(name)).findall('.//a:t',ns)]
                     self.assertIn(title, texts)
+                    if minutes==3:
+                        for member in ['Arya Desai','Ayush Mehrotra','Mridul Iyer']:
+                            self.assertIn(member, ' '.join(texts))
                     self.assertFalse(any('Speaker script' in s or 'NEXT:' in s for s in texts))
                 for name in names:
                     if re.fullmatch(r'ppt/notesSlides/notesSlide\d+.xml',name):

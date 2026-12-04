@@ -54,6 +54,8 @@ npm install
 npm run slides:pptx
 ```
 
+To rebuild only the live talk, run `npm run slides:pptx -- --minutes 3`.
+
 Set `CHROME_PATH` if the exporter cannot find the browser, and `PYTHON_PATH` if needed to select your Python executable. These JavaScript packages are only for PowerPoint export. The exporter creates temporary layout measurements, writes native PowerPoint text, shapes, tables, and charts, then removes the temporary files. It does not create PDF or HTML presentation copies in the repository. Chart workbooks include editable data and source references. Office metadata can vary between exports even when content is unchanged.
 
 To view the report locally, open `docs/index.html` directly or run `python -m http.server 8000 --directory docs` and visit [localhost:8000](http://localhost:8000).
