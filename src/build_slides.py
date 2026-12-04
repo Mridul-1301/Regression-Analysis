@@ -1,4 +1,4 @@
-"""Build the 20-minute teaching deck, then the focused three-minute live deck."""
+"""Build speaker scripts and optional temporary layouts for native PowerPoint export."""
 import json
 from slide_design import ROOT, rows, bullets, box, columns, flow, spread, bars, render
 
@@ -155,7 +155,12 @@ add('What this study leaves open',
     60,'docs/index.html#conclusion','Limits')
 
 if __name__=='__main__':
-    render(slides,20)
-    from live_slides import build_live_deck
-    build_live_deck()
-    print('Built 16 teaching slides and two live slides, with full timestamped scripts.')
+    import argparse
+    from pathlib import Path
+    from live_slides import get_live_slides
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--layout-dir', type=Path, help='Temporary layout directory supplied by the PowerPoint exporter')
+    args = parser.parse_args()
+    render(slides,20,layout_dir=args.layout_dir)
+    render(get_live_slides(),3,layout_dir=args.layout_dir)
+    print('Built internal timestamped scripts' + (' and temporary PowerPoint layouts.' if args.layout_dir else '.'))

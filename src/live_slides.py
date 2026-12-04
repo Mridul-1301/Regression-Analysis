@@ -3,7 +3,7 @@ import json
 from slide_design import ROOT, rows, bullets, columns, bars, model_steps, render
 
 
-def build_live_deck():
+def get_live_slides():
     summary=json.loads((ROOT/'results/summary.json').read_text())
     means=summary['mean_industry_rmse']
     gain=100*(1-means['FF5']/means['FF3'])
@@ -34,8 +34,8 @@ def build_live_deck():
                                  f'Energy: <strong>{energy:.1f}% higher</strong> error.'),'wide')+
                      '<div class="takeaway">Most industry improvement intervals include zero.<small>Forecasting: lagged FF5 loses to the historical mean in all 10 industries.</small></div>',
              source='results/out_of_sample.csv; results/loss_comparisons.csv; results/bootstrap_sensitivity.csv')]
-    render(slides,3)
+    return slides
 
 
 if __name__=='__main__':
-    build_live_deck()
+    render(get_live_slides(),3)

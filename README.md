@@ -22,12 +22,12 @@ The same-month models explain realized returns using the target month's factors.
 ## Read and present
 
 - **Research blog:** [docs/index.html](docs/index.html), the complete report with methods, evidence, limitations, references, and AI disclosure.
-- **20-minute presentation:** [PowerPoint](presentations/Team14_20Minute_Presentation.pptx) · [HTML](docs/slides-20.html).
-- **Three-minute presentation:** [two-page PDF](presentations/Team14_Slides.pdf) · [PowerPoint](presentations/Team14_Slides.pptx) · [HTML](docs/slides-3.html).
-- **Internal speaker scripts:** [20-minute script](presentations/speaker-notes-20.txt) · [three-minute script](presentations/speaker-notes-3.txt).
+- **20-minute presentation:** [PowerPoint](presentations/Team14_20Minute_Presentation.pptx).
+- **Three-minute presentation:** [PowerPoint](presentations/Team14_Slides.pptx).
+- **Internal speaker scripts:** [20-minute script](notes/speaker-notes-20.txt) · [three-minute script](notes/speaker-notes-3.txt).
 - **Project decisions and verification:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md).
 
-PowerPoints contain audience-facing slides only, with editable text, diagrams, tables, and charts. HTML decks work offline, support arrow-key navigation, and show the matching full speaker script with N. The long deck assigns slides 1–5 to Mridul, 6–10 to Arya, and 11–16 to Ayush. Script timings are rehearsal targets.
+PowerPoints contain audience-facing slides only, with editable text, diagrams, tables, and charts. Speaker scripts are kept separately in `notes/` for internal use. The long deck assigns slides 1–5 to Mridul, 6–10 to Arya, and 11–16 to Ayush. Script timings are rehearsal targets.
 
 ## Reproduce the analysis and report
 
@@ -45,24 +45,16 @@ python -m unittest discover -s tests -v
 
 On Windows, activate with `.venv\Scripts\activate`. Library versions and fonts may affect rounding or rendering across environments.
 
-The analysis verifies archived source hashes before rebuilding the cleaned data, result tables, and six figures. It never downloads replacement inputs. The report generator copies the results into `docs/data` for its download links. The slide generator rebuilds both HTML decks and both scripts. Changing the research design requires reviewing the fixed study-period text and interpretations as well as regenerating outputs.
+The analysis verifies archived source hashes before rebuilding the cleaned data, result tables, and six figures. It never downloads replacement inputs. The report generator copies the results into `docs/data` for its download links. The slide-source command rebuilds the internal scripts. PowerPoint export reads the slide sources and result tables directly. Changing the research design requires reviewing the fixed study-period text and interpretations as well as regenerating outputs.
 
-To export the two-page PDF with installed Chrome or Chromium:
-
-```sh
-python src/export_slides_pdf.py
-```
-
-If needed, pass `--browser /path/to/chrome`. Alternatively print `docs/slides-3.html` to PDF with background graphics enabled and browser headers/footers disabled. Verify that the output has two pages.
-
-To rebuild the editable PowerPoints after generating the HTML, use Node.js 20 or later and Chrome/Chromium:
+To rebuild the editable PowerPoints, use Node.js 20 or later and Chrome/Chromium:
 
 ```sh
 npm install
 npm run slides:pptx
 ```
 
-Set `CHROME_PATH` if the exporter cannot find the browser. These optional JavaScript packages are only for PowerPoint export. The exporter measures the HTML layout and uses the same full-precision result values. Rolling uncertainty appears as boundary lines in PowerPoint and shading in HTML, using identical limits. Chart workbooks include editable data and source references. Office/PDF metadata can vary between exports even when content is unchanged.
+Set `CHROME_PATH` if the exporter cannot find the browser, and `PYTHON_PATH` if needed to select your Python executable. These JavaScript packages are only for PowerPoint export. The exporter creates temporary layout measurements, writes native PowerPoint text, shapes, tables, and charts, then removes the temporary files. It does not create PDF or HTML presentation copies in the repository. Chart workbooks include editable data and source references. Office metadata can vary between exports even when content is unchanged.
 
 To view the report locally, open `docs/index.html` directly or run `python -m http.server 8000 --directory docs` and visit [localhost:8000](http://localhost:8000).
 
@@ -74,12 +66,13 @@ To view the report locally, open `docs/index.html` directly or run `python -m ht
 | `data/processed/` | Aligned monthly data in percentage points |
 | `src/analyze.py` | Parsing, regressions, evaluation, uncertainty, sensitivity checks, figures |
 | `src/build_report.py` | Research-blog generation and published result copies |
-| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | HTML slide content and layout |
+| `src/build_slides.py`, `src/live_slides.py`, `src/slide_design.py` | PowerPoint content and temporary layout generation |
 | `src/speaker_scripts.py` | Full timed speaker scripts with result-driven values |
-| `src/export_slides_pdf.py`, `src/export_powerpoint.cjs` | PDF and native PowerPoint exports |
+| `src/export_powerpoint.cjs` | Native PowerPoint export |
 | `results/` | Estimates, predictions, diagnostics, sensitivity results, environment summary |
-| `docs/` | Self-contained research blog, HTML decks, assets, downloadable result tables |
-| `presentations/` | Final presentation files and internal speaker scripts |
+| `docs/` | Self-contained research blog, assets, downloadable result tables |
+| `presentations/` | Only the two final PowerPoint files |
+| `notes/` | Internal speaker scripts, not submission files |
 | `tests/` | Independent numerical, provenance, timing, link, and presentation checks |
 | `requirements.txt`, `package.json` | Python dependencies and optional PowerPoint-export dependencies |
 

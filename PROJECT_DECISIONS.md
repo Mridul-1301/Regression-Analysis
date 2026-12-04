@@ -16,25 +16,25 @@ Team 14 — Arya Desai, Ayush Mehrotra, Mridul Iyer. Reviewed December 4, 2026.
 
 - The blog is the report, including methods, results, limitations, references, AI disclosure, and team verification. Separate AI-use documents are unnecessary.
 - README.md describes the project, findings, files, and reproduction. This file retains decisions, verification, and the submission handoff. These are the only project Markdown documents.
-- Keep the 16-slide 20-minute PowerPoint, two-slide live PowerPoint, two-page live PDF, and two timestamped speaker scripts. Mridul presents slides 1–5, Arya 6–10, Ayush 11–16. Scripts target 6:05, 7:10, and 6:45 respectively; actual pacing needs rehearsal.
-- PowerPoints contain audience content only. HTML decks are the canonical layout source and include the full scripts via N. Editable PowerPoint charts use the same result tables. Rolling uncertainty uses light boundary lines in PowerPoint and shading in HTML, with identical limits.
+- Keep only the 16-slide 20-minute PowerPoint and two-slide live PowerPoint in presentations/. Retain the requested timestamped scripts separately in notes/ for internal use. Mridul presents slides 1–5, Arya 6–10, Ayush 11–16. Scripts target 6:05, 7:10, and 6:45 respectively; actual pacing needs rehearsal.
+- PowerPoints contain audience content only. Editable charts use the result tables. The exporter creates temporary browser layouts outside the repository and deletes them after export. PDF/HTML presentation copies and the PDF exporter have been removed. The blog keeps its HTML because that is the required published report.
 - Keep the analysis, generators, tests, Python requirements, optional PowerPoint-export dependencies, and result tables. docs/data contains the published download copies and must stay aligned with results.
-- Remove the obsolete TA ZIP builder and redundant HTML redirect launchers. The canonical decks remain in docs. Arya explicitly authorized deletion of the old TA draft ZIP on December 4. No replacement ZIP is needed for the announced submission.
+- Remove the obsolete TA ZIP builder and redundant HTML redirect launchers. The final decks are the PowerPoints in presentations/. Arya explicitly authorized deletion of the old TA draft ZIP on December 4. No replacement ZIP is needed for the announced submission.
 - Leave the movie untouched, outside Git. Retain .git and the local Python environment; remove disposable project caches and Finder metadata.
 
 ## Submission and publication
 
-- The latest announcement supersedes email and Canvas Inbox instructions. One teammate uploads the recording to the video Drive folder by December 4, uploads Team14_Slides.pdf to the slides Drive folder by December 6 at 11:59 p.m. ET, and submits team 14 plus the public blog URL through the form by December 11. The destinations are listed below.
-- Earlier email/Canvas submissions must be submitted again through the new destinations. No uploads or form submissions are performed by this cleanup.
+- The latest announcement supersedes email and Canvas Inbox instructions. One teammate uploads the recording to the video Drive folder by December 4, uploads Team14_Slides.pptx to the slides Drive folder by December 6 at 11:59 p.m. ET, and submits team 14 plus the public blog URL through the form by December 11. The destinations are listed below.
+- Earlier email/Canvas submissions must be submitted again through the new destinations. Arya handles the video and presentation uploads. Mridul only needs to enable GitHub Pages. No uploads or form submissions are performed by this cleanup.
 - December 4 live check: the expected GitHub Pages URL returns 404. The repository is private and Pages is disabled. The connected account has push access but no admin access. Mridul or another repository admin must enable public Pages hosting from Arya /docs and verify the URL before submitting the blog.
 - Commit and push final project changes to Arya without rewriting another branch or force-pushing.
 
 ### Upload handoff
 
-One person submits for Team 14 through the [final project folder](https://drive.google.com/drive/folders/1ui3bZKUmmigMkZYTfpeQI4TQTmNKZzu2), signing in to Google:
+Arya uploads the video and slides for Team 14 through the [final project folder](https://drive.google.com/drive/folders/1ui3bZKUmmigMkZYTfpeQI4TQTmNKZzu2), signing in to Google:
 
 - **Video:** upload the existing recording to the [video folder](https://drive.google.com/drive/folders/1x182BtF-1K-HdnJsKP65biusJaz9KjGf) by Friday, December 4, 2026. No cutoff time is stated. The current movie filename includes Team 14; the file is outside Git and unchanged.
-- **Live slides:** upload [Team14_Slides.pdf](presentations/Team14_Slides.pdf) to the [slides folder](https://drive.google.com/drive/folders/1GBZ_-wSjmM2mNlKbPAA8tke2FPh63M9G) by Sunday, December 6, 2026, 11:59 p.m. ET. Keep the PowerPoint as the editable/presenting version.
+- **Live slides:** upload [Team14_Slides.pptx](presentations/Team14_Slides.pptx) to the [slides folder](https://drive.google.com/drive/folders/1GBZ_-wSjmM2mNlKbPAA8tke2FPh63M9G) by Sunday, December 6, 2026, 11:59 p.m. ET.
 - **Blog:** enter team number **14** and the verified public GitHub-hosted URL in the [blog form](https://docs.google.com/forms/d/e/1FAIpQLSfdcGx9r3T-qyzpSzU46Tac6fwFuIFcK9g_CGCfqqni3n8WvA/viewform) by Friday, December 11, 2026. No cutoff time is stated.
 
 Speaker scripts, internal Markdown files, the project ZIP, code, and the 20-minute slide deck are not requested uploads. Materials previously emailed or sent through Canvas must be resubmitted through these destinations. Both upload filenames must include the team number. Changing a video extension does not convert its format.
@@ -49,8 +49,8 @@ The expected URL is [mridul-1301.github.io/Regression-Analysis](https://mridul-1
 
 ## Verification
 
-The December 3 version passed 17 tests, reproduced all 49 then-generated files in a clean copy, and passed PowerPoint structural and rendered-layout checks. All 3,036 rolling estimates and interval limits matched the result table. Yuchen independently reproduced the earlier draft's main results. These checks support implementation accuracy, not causality or optimality. Fresh dependency installation on another platform has not been tested.
+Yuchen independently reproduced the earlier draft’s main results. Automated checks cover numerical reconstruction, source provenance, slide content, timestamps, and editable chart values. These checks support implementation accuracy, not causality or optimality. A fresh dependency installation on another platform has not been tested.
 
-The final cleanup preserves the numerical analysis and presentation content. It changes submission filenames/instructions and removes unnecessary packaging/navigation files. The clean rebuild now covers 47 generated files because the two redirect launchers were removed.
+The earlier PDF/HTML copies were originally retained for the requested workflow. Arya’s final choice is PPTX only; the latest announcement uses PDF in an example filename but does not state a required slide-file format. Internal scripts remain separate from the two files in presentations/. The movie stays unchanged.
 
-December 4 final verification passed: all 17 tests; byte-identical rebuilding of all 47 remaining generated files; structural checks for both PowerPoints; visual inspection of both submission-PDF pages; and browser checks of the report and all 18 slides. Every retained research/data/presentation file matches its pre-cleanup contents, including renamed files. The recording’s size, modification time, and inode are unchanged. Only submission instructions, navigation/packaging cleanup, filenames, and generated-path references changed.
+Final PPTX-only verification passed: all 17 tests, byte-identical rebuilding of all 45 remaining Python-generated files in a clean copy, structural validation for both PowerPoints, and browser checks of the research blog. Rebuilt PowerPoint slide, layout, and chart parts match the previously reviewed versions exactly. Internal scripts retain their contents in notes/. Presentation PDFs/HTML copies and the PDF exporter are absent. The recording is unchanged.

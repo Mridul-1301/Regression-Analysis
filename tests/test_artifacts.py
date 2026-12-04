@@ -4,6 +4,11 @@ from pathlib import Path
 import json
 import re
 import unittest
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from build_slides import slides as recording_slides
+from live_slides import get_live_slides
+from slide_design import render
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 from urllib.parse import unquote, urlsplit
@@ -51,22 +56,24 @@ class ArtifactChecks(unittest.TestCase):
 
     def test_presentation_counts_and_timing(self):
         for minutes, count in [(20,16), (3,2)]:
-            page = Page(); page.feed((ROOT/f'docs/slides-{minutes}.html').read_text())
+            page = Page(); page.feed(render(recording_slides if minutes==20 else get_live_slides(),minutes,write_notes=False))
             self.assertEqual(page.slides, count)
-            notes = (ROOT/f'presentations/speaker-notes-{minutes}.txt').read_text()
+            notes = (ROOT/f'notes/speaker-notes-{minutes}.txt').read_text()
             durations = [int(n) for n in re.findall(r'\((\d+) seconds\)', notes)]
             self.assertEqual(len(durations), count)
             self.assertEqual(sum(durations), minutes*60)
             if minutes == 20:
                 presenters = re.findall(r'^PRESENTER: (.+)$', notes, re.MULTILINE)
                 self.assertEqual(presenters, ['Mridul']*5 + ['Arya']*5 + ['Ayush']*6)
+        self.assertEqual(sorted(p.name for p in (ROOT/'presentations').iterdir()), ['Team14_20Minute_Presentation.pptx','Team14_Slides.pptx'])
+        self.assertEqual(sorted(p.name for p in (ROOT/'docs').glob('*.html')), ['index.html'])
         self.assertFalse((ROOT/'docs/slides-5.html').exists())
         self.assertFalse((ROOT/'presentations/5-minute.html').exists())
 
     def test_headline_results_match_generated_text(self):
         summary = json.loads((ROOT/'results/summary.json').read_text())
         article = (ROOT/'docs/index.html').read_text()
-        live = (ROOT/'docs/slides-3.html').read_text()
+        live = render(get_live_slides(),3,write_notes=False)
         for model in ['CAPM','FF3','FF5']:
             value = f'{summary["mean_industry_rmse"][model]:.3f}'
             self.assertIn(value, article)
@@ -78,7 +85,7 @@ class ArtifactChecks(unittest.TestCase):
                 self.assertIn(f'{float(row["mean_abs_alpha_pp"]):.3f}', article)
         self.assertIn('lagged FF5 loses to the historical mean in all 10 industries', live)
         self.assertNotIn('we do not conduct a joint GRS', article)
-        for name in ['docs/index.html','docs/slides-20.html','docs/slides-3.html','presentations/speaker-notes-20.txt','presentations/speaker-notes-3.txt']:
+        for name in ['docs/index.html','notes/speaker-notes-20.txt','notes/speaker-notes-3.txt']:
             contents = (ROOT/name).read_text()
             self.assertNotIn('slides-5.html', contents)
             self.assertNotIn('becomes nominally nonsignificant', contents)
@@ -86,7 +93,7 @@ class ArtifactChecks(unittest.TestCase):
 
     def test_full_scripts_have_contiguous_timestamps(self):
         for minutes, count in [(20, 16), (3, 2)]:
-            text = (ROOT/f'presentations/speaker-notes-{minutes}.txt').read_text()
+            text = (ROOT/f'notes/speaker-notes-{minutes}.txt').read_text()
             sections = re.split(r'^SLIDE \d+: ', text, flags=re.MULTILINE)[1:]
             self.assertEqual(len(sections), count)
             cursor = 0
@@ -120,7 +127,7 @@ class ArtifactChecks(unittest.TestCase):
                 slides = sorted([n for n in names if re.fullmatch(r'ppt/slides/slide\d+.xml',n)],
                                 key=lambda n:int(re.search(r'slide(\d+)',n)[1]))
                 self.assertEqual(len(slides), count)
-                notes = (ROOT/f'presentations/speaker-notes-{minutes}.txt').read_text()
+                notes = (ROOT/f'notes/speaker-notes-{minutes}.txt').read_text()
                 titles = re.findall(r'^SLIDE \d+: (.+)$', notes, re.MULTILINE)
                 for name, title in zip(slides, titles):
                     texts = [e.text or '' for e in ET.fromstring(archive.read(name)).findall('.//a:t',ns)]

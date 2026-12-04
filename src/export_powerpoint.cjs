@@ -1,10 +1,12 @@
-/** Export the canonical HTML slides as editable, audience-only PowerPoints.
+/** Build the final editable, audience-only PowerPoints from source and results.
  * Requires Node.js, the packages in package.json, and Chrome/Chromium.
  * Chrome supplies layout measurements; no slide screenshots enter the PPTX.
  * Text, diagrams, tables, and all charts are native PowerPoint objects.
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
+const {spawnSync} = require('node:child_process');
 const {pathToFileURL} = require('node:url');
 const pptxgen = require('pptxgenjs');
 const {chromium} = require('playwright');
@@ -20,8 +22,8 @@ const csv = name => {
  return lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[header[i],v])));
 };
 
-async function inspect(page, minutes) {
- await page.goto(pathToFileURL(path.join(ROOT,`docs/slides-${minutes}.html`)).href);
+async function inspect(page, minutes, layoutDir) {
+ await page.goto(pathToFileURL(path.join(layoutDir,`slides-${minutes}.html`)).href);
  await page.addStyleTag({content:'.slide{display:block!important;position:relative!important;transform:none!important}.stage{width:1280px!important;height:auto!important;margin:0!important}'});
  return await page.locator('.slide').evaluateAll(slides=>slides.map((s,index)=>{
   const origin=s.getBoundingClientRect();
@@ -164,7 +166,18 @@ async function build(data, minutes) {
 (async()=>{
  const browserPath=process.env.CHROME_PATH||['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium',process.env.PROGRAMFILES&&path.join(process.env.PROGRAMFILES,'Google/Chrome/Application/chrome.exe')].find(p=>p&&fs.existsSync(p));
  if(!browserPath)throw new Error('Set CHROME_PATH to your installed Chrome/Chromium executable.');
- const browser=await chromium.launch({executablePath:browserPath,headless:true});
- try{const page=await browser.newPage({viewport:{width:1280,height:900}});for(const minutes of [20,3])await build(await inspect(page,minutes),minutes);}
- finally{await browser.close();}
+ const layoutDir=fs.mkdtempSync(path.join(os.tmpdir(),'team14-layout-'));
+ let browser;
+ try{
+  const localPython=path.join(ROOT,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
+  const python=process.env.PYTHON_PATH||(fs.existsSync(localPython)?localPython:process.platform==='win32'?'python':'python3');
+  const result=spawnSync(python,[path.join(ROOT,'src/build_slides.py'),'--layout-dir',layoutDir],{cwd:ROOT,encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
+  if(result.error||result.status!==0)throw new Error('Slide source generation failed: '+(result.error||result.stderr));
+  browser=await chromium.launch({executablePath:browserPath,headless:true});
+  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  for(const minutes of [20,3])await build(await inspect(page,minutes,layoutDir),minutes);
+ }finally{
+  if(browser)await browser.close();
+  fs.rmSync(layoutDir,{recursive:true,force:true});
+ }
 })().catch(e=>{console.error(e);process.exit(1)});
